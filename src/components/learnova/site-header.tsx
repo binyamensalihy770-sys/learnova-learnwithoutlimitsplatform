@@ -39,7 +39,7 @@ export function SiteHeader() {
           {ready && !user && (
             <>
               <Link to="/auth" className="px-4 py-3 text-xs font-semibold text-primary">Log in</Link>
-              <Link to="/auth" search={{ mode: "register" }} className="bg-primary px-4 py-3 text-xs font-semibold text-primary-foreground hover:bg-primary/90">
+              <Link to="/auth" search={{ mode: "register" }} className="rounded-lg bg-primary px-4 py-3 text-xs font-semibold text-primary-foreground hover:bg-primary/90">
                 Join Learnova ↗
               </Link>
             </>
