@@ -23,7 +23,7 @@ export const Route = createFileRoute("/_authenticated/manage/lessons")({
   },
 });
 
-const input = "w-full border border-border bg-background px-3 py-2 text-sm";
+const input = "w-full rounded-xl border border-border bg-background px-3 py-2 text-sm";
 
 function Editor() {
   const qc = useQueryClient();
@@ -56,7 +56,7 @@ function Editor() {
     <div className="wrap py-14">
       <div className="eyebrow">Staff · curriculum</div>
       <h1 className="mt-3 text-6xl">Lesson <em className="text-accent">editor.</em></h1>
-      <select value={cid} onChange={(e) => setCourseId(e.target.value)} aria-label="Course" className="mt-8 max-w-md border border-border bg-card px-3 py-2 text-sm">
+      <select value={cid} onChange={(e) => setCourseId(e.target.value)} aria-label="Course" className="mt-8 max-w-md rounded-xl border border-border bg-card px-3 py-2 text-sm">
         {courses.data?.map((c) => <option key={c.id} value={c.id}>{c.title}</option>)}
       </select>
       <div className="mt-10 space-y-10">
@@ -68,7 +68,7 @@ function Editor() {
                 <h3 className="text-xl">{t.title}</h3>
                 <ul className="mt-3 space-y-2">
                   {t.lessons.map((l, i) => (
-                    <li key={l.id} className="border border-border bg-card p-4">
+                    <li key={l.id} className="rounded-xl border border-border bg-card p-4">
                       <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3">
                         <span className="min-w-0 truncate"><b className="text-primary">{l.title}</b> <span className="eyebrow ml-2">{l.status}</span></span>
                         <span className="flex shrink-0 flex-wrap gap-2 text-xs font-semibold">
@@ -112,7 +112,7 @@ function Editor() {
                             <textarea name="objectives" rows={2} defaultValue={(l.objectives as string[]).join("\n")} placeholder="Objectives, one per line" aria-label="Objectives" className={input} />
                             <input name="section_title" defaultValue={(l.sections as Section[])[0]?.title ?? "Key idea"} aria-label="Section heading" className={input} />
                             <textarea name="body" rows={5} defaultValue={(l.sections as Section[]).flatMap((s) => s.paragraphs).join("\n")} placeholder="Explanation, one paragraph per line" aria-label="Explanation" className={input} />
-                            <button className="bg-primary px-4 py-2 text-xs font-semibold text-primary-foreground">Save lesson</button>
+                            <button className="rounded-lg bg-primary px-4 py-2 text-xs font-semibold text-primary-foreground">Save lesson</button>
                           </form>
                           <div>
                             <div className="eyebrow">Resources</div>
@@ -135,7 +135,7 @@ function Editor() {
                               <input name="rtype" required placeholder="Type" aria-label="Resource type" className={input} />
                               <input name="rtitle" required placeholder="Title" aria-label="Resource title" className={input} />
                               <input name="url" type="url" placeholder="Link (optional)" aria-label="Resource link" className={input} />
-                              <button className="bg-primary px-3 text-xs font-semibold text-primary-foreground">Add</button>
+                              <button className="rounded-lg bg-primary px-3 text-xs font-semibold text-primary-foreground">Add</button>
                             </form>
                           </div>
                         </div>
@@ -152,7 +152,7 @@ function Editor() {
                   e.currentTarget.reset();
                 }}>
                   <input name="new" placeholder="New lesson title" aria-label={`New lesson in ${t.title}`} className={input} />
-                  <button className="shrink-0 border border-primary px-3 text-xs font-semibold text-primary">Add draft</button>
+                  <button className="shrink-0 rounded-xl border border-primary px-3 text-xs font-semibold text-primary">Add draft</button>
                 </form>
               </div>
             ))}

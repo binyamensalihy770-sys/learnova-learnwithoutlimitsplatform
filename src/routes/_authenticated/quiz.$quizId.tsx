@@ -60,7 +60,7 @@ function Quiz() {
           e.currentTarget.reset();
         }}>
           {d.questions.map((qq, i) => (
-            <fieldset key={qq.id} className="border border-border bg-card p-6">
+            <fieldset key={qq.id} className="rounded-xl border border-border bg-card p-6">
               <legend className="px-2 text-xs font-bold text-accent">Question {i + 1}</legend>
               <p className="font-semibold text-primary">{qq.prompt}</p>
               {qq.question_type === "multiple_choice" ? (
@@ -70,11 +70,11 @@ function Quiz() {
                   ))}
                 </div>
               ) : (
-                <input name={qq.id} required aria-label={`Answer to question ${i + 1}`} className="mt-3 w-full border border-border bg-background px-3 py-2 text-sm" />
+                <input name={qq.id} required aria-label={`Answer to question ${i + 1}`} className="mt-3 w-full rounded-xl border border-border bg-background px-3 py-2 text-sm" />
               )}
             </fieldset>
           ))}
-          <button disabled={submit.isPending} className="bg-primary px-5 py-3 text-xs font-semibold text-primary-foreground">Submit answers</button>
+          <button disabled={submit.isPending} className="rounded-lg bg-primary px-5 py-3 text-xs font-semibold text-primary-foreground">Submit answers</button>
         </form>
       ) : (
         <p className="mt-8 text-sm text-muted-foreground">You've used every attempt for this quiz.</p>

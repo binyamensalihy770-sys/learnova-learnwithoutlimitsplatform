@@ -66,10 +66,10 @@ function AuthPage() {
   }
 
   const title = mode === "register" ? "Create your account" : mode === "forgot" ? "Reset your password" : "Welcome back";
-  const input = "mt-1 w-full border border-border bg-card px-4 py-3 text-sm";
+  const input = "mt-1 w-full rounded-xl border border-border bg-card px-4 py-3 text-sm";
   return (
     <div className="wrap grid min-h-[70vh] place-items-center py-14">
-      <div className="w-full max-w-md border border-border bg-card p-8">
+      <div className="w-full max-w-md rounded-xl border border-border bg-card p-8">
         <div className="eyebrow">Learnova</div>
         <h1 className="mt-3 text-4xl">{title}</h1>
         {sent ? (
@@ -90,13 +90,13 @@ function AuthPage() {
                 <input name="password" type="password" required minLength={8} autoComplete={mode === "register" ? "new-password" : "current-password"} className={input} />
               </label>
             )}
-            <button disabled={busy} className="w-full bg-primary px-4 py-3 text-xs font-semibold text-primary-foreground hover:bg-primary/90">
+            <button disabled={busy} className="rounded-lg w-full bg-primary px-4 py-3 text-xs font-semibold text-primary-foreground hover:bg-primary/90">
               {mode === "register" ? "Create account" : mode === "forgot" ? "Send reset link" : "Log in"}
             </button>
           </form>
         )}
         {mode !== "forgot" && !sent && (
-          <button onClick={google} className="mt-3 w-full border border-border px-4 py-3 text-xs font-semibold text-primary hover:border-primary">Continue with Google</button>
+          <button onClick={google} className="mt-3 w-full rounded-xl border border-border px-4 py-3 text-xs font-semibold text-primary hover:border-primary">Continue with Google</button>
         )}
         <div className="mt-6 flex flex-wrap justify-between gap-2 text-xs">
           {mode !== "login" && <Link to="/auth" className="text-primary hover:text-accent">Log in</Link>}

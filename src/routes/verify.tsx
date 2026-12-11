@@ -30,12 +30,12 @@ function Verify() {
     <div className="wrap max-w-xl py-16">
       <h1 className="text-5xl">Verify a <em className="text-accent">certificate.</em></h1>
       <form onSubmit={onSubmit} className="mt-8 flex gap-2">
-        <input name="code" required placeholder="LNV-XXXXXXXXXX" aria-label="Certificate code" className="w-full border border-border bg-card px-4 py-3 font-mono text-sm" />
-        <button className="bg-primary px-5 text-xs font-semibold text-primary-foreground">Check</button>
+        <input name="code" required placeholder="LNV-XXXXXXXXXX" aria-label="Certificate code" className="w-full rounded-xl border border-border bg-card px-4 py-3 font-mono text-sm" />
+        <button className="rounded-lg bg-primary px-5 text-xs font-semibold text-primary-foreground">Check</button>
       </form>
       {result === "none" && <p className="mt-6 text-sm text-destructive">No certificate matches that code.</p>}
       {result && result !== "none" && (
-        <div className="mt-6 border border-accent bg-card p-6">
+        <div className="mt-6 rounded-xl border border-accent bg-card p-6">
           <div className="eyebrow text-accent">Verified</div>
           <p className="mt-2 font-serif text-3xl text-primary">{result.student_name}</p>
           <p className="text-sm">completed <b>{result.course_title}</b> on {new Date(result.issued_at).toLocaleDateString()}.</p>

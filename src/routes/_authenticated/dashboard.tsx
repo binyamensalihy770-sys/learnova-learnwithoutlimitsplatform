@@ -55,7 +55,7 @@ function Dashboard() {
               {d.courses.map((c) => {
                 const pct = c.total ? Math.round((c.done / c.total) * 100) : 0;
                 return (
-                  <Link key={c.course_id} to="/course/$slug" params={{ slug: c.courses?.slug ?? "" }} className="block border border-border bg-card p-6 hover:border-primary">
+                  <Link key={c.course_id} to="/course/$slug" params={{ slug: c.courses?.slug ?? "" }} className="block rounded-xl border border-border bg-card p-6 hover:border-primary">
                     <span className="eyebrow">{c.courses?.code}</span>
                     <p className="mt-1 font-serif text-2xl text-primary">{c.courses?.title}</p>
                     <div className="mt-3 h-1 bg-secondary"><div className="h-1 bg-accent" style={{ width: `${pct}%` }} /></div>
@@ -73,7 +73,7 @@ function Dashboard() {
                   const mine = d.attempts.filter((a) => a.quiz_id === z.id);
                   const best = mine[0];
                   return (
-                    <li key={z.id} className="border border-border bg-card p-4">
+                    <li key={z.id} className="rounded-xl border border-border bg-card p-4">
                       <Link to="/quiz/$quizId" params={{ quizId: z.id }} className="font-semibold text-primary hover:text-accent">{z.title} ↗</Link>
                       <p className="text-xs text-muted-foreground">
                         {best ? `Last score ${best.score}/${best.max_score} · ` : ""}{mine.length}/{z.max_attempts} attempts used
@@ -88,7 +88,7 @@ function Dashboard() {
               <h2 className="text-2xl">Certificates</h2>
               <ul className="mt-3 space-y-2">
                 {d.certs.map((c) => (
-                  <li key={c.certificate_code} className="border border-border bg-card p-4 text-sm">
+                  <li key={c.certificate_code} className="rounded-xl border border-border bg-card p-4 text-sm">
                     <p className="font-semibold text-primary">{c.courses?.title}</p>
                     <p className="font-mono text-xs">{c.certificate_code}</p>
                   </li>

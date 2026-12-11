@@ -40,7 +40,7 @@ export function EnrollPanel({ courseId, lessonIds }: { courseId: string; lessonI
   if (!ready) return null;
   if (!user)
     return (
-      <div className="border border-border bg-card p-6">
+      <div className="rounded-xl border border-border bg-card p-6">
         <p className="text-sm text-muted-foreground">Sign in to enrol and track your progress.</p>
         <Link to="/auth" className="mt-4 inline-block bg-primary px-4 py-3 text-xs font-semibold text-primary-foreground">Sign in to enrol</Link>
       </div>
@@ -48,7 +48,7 @@ export function EnrollPanel({ courseId, lessonIds }: { courseId: string; lessonI
   const s = status.data;
   const pct = lessonIds.length ? Math.round(((s?.done ?? 0) / lessonIds.length) * 100) : 0;
   return (
-    <div className="border border-border bg-card p-6">
+    <div className="rounded-xl border border-border bg-card p-6">
       {s?.enrolled ? (
         <>
           <div className="eyebrow">Your progress</div>
@@ -62,7 +62,7 @@ export function EnrollPanel({ courseId, lessonIds }: { courseId: string; lessonI
           ) : null}
         </>
       ) : (
-        <button onClick={() => enroll.mutate()} disabled={enroll.isPending || status.isLoading} className="bg-primary px-4 py-3 text-xs font-semibold text-primary-foreground">
+        <button onClick={() => enroll.mutate()} disabled={enroll.isPending || status.isLoading} className="rounded-lg bg-primary px-4 py-3 text-xs font-semibold text-primary-foreground">
           Enrol in this course ↗
         </button>
       )}

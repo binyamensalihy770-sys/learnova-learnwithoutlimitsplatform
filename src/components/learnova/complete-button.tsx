@@ -38,8 +38,8 @@ export function CompleteButton({ lessonId, courseId }: { lessonId: string; cours
   if (!ready) return null;
   if (!user) return <Link to="/auth" className="text-xs font-semibold text-primary hover:text-accent">Sign in to track progress ↗</Link>;
   return done.data ? (
-    <button onClick={() => toggle.mutate(false)} disabled={toggle.isPending} className="border border-accent px-4 py-3 text-xs font-semibold text-accent">✓ Completed — undo</button>
+    <button onClick={() => toggle.mutate(false)} disabled={toggle.isPending} className="rounded-xl border border-accent px-4 py-3 text-xs font-semibold text-accent">✓ Completed — undo</button>
   ) : (
-    <button onClick={() => toggle.mutate(true)} disabled={toggle.isPending || done.isLoading} className="bg-primary px-4 py-3 text-xs font-semibold text-primary-foreground">Mark lesson complete</button>
+    <button onClick={() => toggle.mutate(true)} disabled={toggle.isPending || done.isLoading} className="rounded-lg bg-primary px-4 py-3 text-xs font-semibold text-primary-foreground">Mark lesson complete</button>
   );
 }

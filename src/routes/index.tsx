@@ -34,7 +34,7 @@ function Index() {
             Room to ask better questions. A clear path through the sciences and mathematics. Learning made deliberate, generous, and yours.
           </p>
           <div className="mt-8 mb-14 flex flex-wrap items-center gap-7">
-            <Link to="/auth" search={{ mode: "register" }} className="bg-primary px-5 py-4 text-xs font-semibold text-primary-foreground hover:bg-primary/90">
+            <Link to="/auth" search={{ mode: "register" }} className="rounded-lg bg-primary px-5 py-4 text-xs font-semibold text-primary-foreground hover:bg-primary/90">
               Begin your studies ↗
             </Link>
             <Link to="/catalog" className="text-xs font-semibold text-primary hover:text-accent">Explore the catalog ↗</Link>
@@ -43,11 +43,11 @@ function Index() {
             <span className="font-bold text-accent">01 / 04</span><span>Knowledge, carefully arranged.</span>
           </div>
         </div>
-        <div className="relative h-[430px] overflow-hidden border border-border bg-secondary" aria-label="Abstract study of intersecting orbital paths" role="img">
+        <div className="relative h-[430px] overflow-hidden rounded-xl border border-border bg-secondary" aria-label="Abstract study of intersecting orbital paths" role="img">
           <div className="eyebrow absolute top-5 left-6 text-primary">Fig. 01 <span className="ml-2 text-muted-foreground">The inquiry</span></div>
-          <div className="absolute top-[48%] left-1/2 h-64 w-64 -translate-x-1/2 -translate-y-1/2 rounded-full border border-primary/60" />
-          <div className="absolute top-[48%] left-1/2 h-40 w-96 -translate-x-1/2 -translate-y-1/2 -rotate-[34deg] rounded-full border border-primary/60" />
-          <div className="absolute top-[48%] left-1/2 h-40 w-96 -translate-x-1/2 -translate-y-1/2 rotate-[34deg] rounded-full border border-primary/60" />
+          <div className="absolute top-[48%] left-1/2 h-64 w-64 -translate-x-1/2 -translate-y-1/2 rounded-full rounded-xl border border-primary/60" />
+          <div className="absolute top-[48%] left-1/2 h-40 w-96 -translate-x-1/2 -translate-y-1/2 -rotate-[34deg] rounded-full rounded-xl border border-primary/60" />
+          <div className="absolute top-[48%] left-1/2 h-40 w-96 -translate-x-1/2 -translate-y-1/2 rotate-[34deg] rounded-full rounded-xl border border-primary/60" />
           <div className="absolute top-[48%] left-[5%] h-px w-[90%] bg-primary/20" />
           <div className="absolute top-[9%] left-1/2 h-[80%] w-px bg-primary/20" />
           <div className="absolute top-[30%] left-[62%] h-3 w-3 bg-accent" />
@@ -114,7 +114,7 @@ function Index() {
           <div className="eyebrow">Your next chapter</div>
           <h2 className="mt-3 text-5xl">Start with <em className="text-accent">curiosity.</em></h2>
         </div>
-        <Link to="/auth" search={{ mode: "register" }} className="bg-primary px-5 py-4 text-xs font-semibold text-primary-foreground hover:bg-primary/90">
+        <Link to="/auth" search={{ mode: "register" }} className="rounded-lg bg-primary px-5 py-4 text-xs font-semibold text-primary-foreground hover:bg-primary/90">
           Create your account ↗
         </Link>
       </section>

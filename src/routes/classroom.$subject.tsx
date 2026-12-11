@@ -44,7 +44,7 @@ function Classroom() {
       <p className="mt-4 max-w-xl text-muted-foreground">{s?.description}</p>
       <div className="mt-12 grid gap-6 md:grid-cols-2">
         {list.map((c) => (
-          <Link key={c.id} to="/course/$slug" params={{ slug: c.slug }} className="border border-border bg-card p-7 hover:border-primary">
+          <Link key={c.id} to="/course/$slug" params={{ slug: c.slug }} className="rounded-xl border border-border bg-card p-7 hover:border-primary">
             <span className="eyebrow">{c.code} · {c.grade_levels?.display_name}</span>
             <h2 className="mt-3 text-3xl">{c.title}</h2>
             <p className="mt-2 text-sm text-muted-foreground">{c.description}</p>

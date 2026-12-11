@@ -83,7 +83,7 @@ function LessonPage() {
             <div className="eyebrow">Resources</div>
             <ul className="mt-3 space-y-3">
               {l.learning_resources.map((r) => (
-                <li key={r.id} className="border border-border bg-card p-4">
+                <li key={r.id} className="rounded-xl border border-border bg-card p-4">
                   <span className="eyebrow text-accent">{r.resource_type}</span>
                   {r.external_url ? (
                     <a href={r.external_url} target="_blank" rel="noreferrer" className="mt-1 block font-semibold text-primary hover:text-accent">{r.title} ↗</a>

@@ -36,7 +36,7 @@ function UnitPage() {
       {u.description && <p className="mt-4 text-muted-foreground">{u.description}</p>}
       <div className="mt-10 grid gap-6 md:grid-cols-2">
         {u.topics.map((t, i) => (
-          <Link key={t.id} to="/topic/$topicId" params={{ topicId: t.id }} className="border border-border bg-card p-7 hover:border-primary">
+          <Link key={t.id} to="/topic/$topicId" params={{ topicId: t.id }} className="rounded-xl border border-border bg-card p-7 hover:border-primary">
             <span className="eyebrow">Topic {i + 1}</span>
             <h2 className="mt-3 text-3xl">{t.title}</h2>
             <p className="mt-2 text-xs text-muted-foreground">{t.lessons.filter((l) => l.status === "published").length} lessons</p>

@@ -75,7 +75,7 @@
 }
 
 :root {
-  --radius: 0rem;
+  --radius: 0.75rem;
   --background: oklch(0.965 0.011 88);
   --foreground: oklch(0.27 0.015 260);
   --card: oklch(0.985 0.006 88);
@@ -173,4 +173,28 @@
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--color-muted-foreground);
+}
+
+@layer base {
+  button, a, input, textarea, select {
+    transition: color 150ms, background-color 150ms, border-color 150ms, box-shadow 150ms, transform 150ms;
+  }
+  button:not(:disabled):active, a:active {
+    transform: scale(0.97);
+  }
+  button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+  input, textarea, select {
+    border-radius: var(--radius);
+  }
+  input:focus-visible, textarea:focus-visible, select:focus-visible, button:focus-visible, a:focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 2px;
+  }
+  .rounded-xl.border:is(a):hover {
+    box-shadow: 0 10px 30px -12px color-mix(in oklab, var(--color-primary) 30%, transparent);
+    transform: translateY(-2px);
+  }
 }

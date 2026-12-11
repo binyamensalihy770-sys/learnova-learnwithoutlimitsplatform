@@ -50,7 +50,7 @@ function Homework() {
         {q.data?.assignments.map((a) => {
           const sub = q.data.subs.find((s) => s.assignment_id === a.id);
           return (
-            <article key={a.id} className="border border-border bg-card p-6">
+            <article key={a.id} className="rounded-xl border border-border bg-card p-6">
               <span className="eyebrow">{a.courses?.title}{a.due_at ? ` · due ${new Date(a.due_at).toLocaleDateString()}` : ""}</span>
               <h2 className="mt-2 text-3xl">{a.title}</h2>
               <p className="mt-2 text-sm">{a.instructions}</p>
@@ -67,9 +67,9 @@ function Homework() {
                   if (!text) return;
                   submit.mutate({ id: a.id, text, existing: !!sub });
                 }}>
-                  <textarea name="answer" aria-label={`Answer for ${a.title}`} defaultValue={sub?.answer_text ?? ""} rows={4} className="w-full border border-border bg-background p-3 text-sm" />
+                  <textarea name="answer" aria-label={`Answer for ${a.title}`} defaultValue={sub?.answer_text ?? ""} rows={4} className="w-full rounded-xl border border-border bg-background p-3 text-sm" />
                   <div className="mt-2 flex items-center gap-4">
-                    <button disabled={submit.isPending} className="bg-primary px-4 py-3 text-xs font-semibold text-primary-foreground">{sub ? "Update submission" : "Submit"}</button>
+                    <button disabled={submit.isPending} className="rounded-lg bg-primary px-4 py-3 text-xs font-semibold text-primary-foreground">{sub ? "Update submission" : "Submit"}</button>
                     {sub && <span className="text-xs text-muted-foreground">Submitted {new Date(sub.submitted_at).toLocaleString()}</span>}
                   </div>
                 </form>

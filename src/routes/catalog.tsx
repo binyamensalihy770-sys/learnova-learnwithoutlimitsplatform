@@ -37,20 +37,20 @@ function Catalog() {
       <h1 className="mt-4 text-6xl">Find your <em className="text-accent">course.</em></h1>
       <div className="mt-10 flex flex-wrap items-center gap-2">
         <button onClick={() => navigate({ to: ".", search: (p) => ({ ...p, subject: undefined }) })}
-          className={`border px-4 py-2 text-xs font-semibold ${!search.subject ? "border-primary bg-primary text-primary-foreground" : "border-border text-primary"}`}>All</button>
+          className={`rounded-full border px-4 py-2 text-xs font-semibold ${!search.subject ? "border-primary bg-primary text-primary-foreground" : "border-border text-primary"}`}>All</button>
         {subjects.map((s) => (
           <button key={s.id} onClick={() => navigate({ to: ".", search: (p) => ({ ...p, subject: s.code }) })}
-            className={`border px-4 py-2 text-xs font-semibold ${search.subject === s.code ? "border-primary bg-primary text-primary-foreground" : "border-border text-primary"}`}>
+            className={`rounded-full border px-4 py-2 text-xs font-semibold ${search.subject === s.code ? "border-primary bg-primary text-primary-foreground" : "border-border text-primary"}`}>
             {s.display_name}
           </button>
         ))}
         <input aria-label="Search courses" placeholder="Search courses" defaultValue={search.q ?? ""}
           onChange={(e) => navigate({ to: ".", search: (p) => ({ ...p, q: e.target.value || undefined }), replace: true })}
-          className="ml-auto w-full border border-border bg-card px-4 py-2 text-sm sm:w-64" />
+          className="ml-auto w-full rounded-xl border border-border bg-card px-4 py-2 text-sm sm:w-64" />
       </div>
       <div className="mt-10 grid gap-6 md:grid-cols-2">
         {shown.map((c) => (
-          <Link key={c.id} to="/course/$slug" params={{ slug: c.slug }} className="group border border-border bg-card p-7 hover:border-primary">
+          <Link key={c.id} to="/course/$slug" params={{ slug: c.slug }} className="group rounded-xl border border-border bg-card p-7 hover:border-primary">
             <div className="flex items-center gap-3">
               <span className={`grid h-10 w-10 place-items-center text-lg text-primary-foreground ${toneFor(c.subjects?.color)}`}>{c.subjects?.icon}</span>
               <span className="eyebrow">{c.code} · {c.grade_levels?.display_name}</span>

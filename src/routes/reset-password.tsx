@@ -36,10 +36,10 @@ function ResetPassword() {
   }
   return (
     <div className="wrap grid min-h-[60vh] place-items-center py-14">
-      <form onSubmit={onSubmit} className="w-full max-w-md border border-border bg-card p-8">
+      <form onSubmit={onSubmit} className="w-full max-w-md rounded-xl border border-border bg-card p-8">
         <h1 className="text-4xl">Choose a new password</h1>
         <label className="mt-6 block text-xs font-semibold text-primary">New password
-          <input name="password" type="password" minLength={8} required autoComplete="new-password" className="mt-1 w-full border border-border bg-card px-4 py-3 text-sm" />
+          <input name="password" type="password" minLength={8} required autoComplete="new-password" className="mt-1 w-full rounded-xl border border-border bg-card px-4 py-3 text-sm" />
         </label>
         <button disabled={busy} className="mt-4 w-full bg-primary px-4 py-3 text-xs font-semibold text-primary-foreground">Save password</button>
       </form>

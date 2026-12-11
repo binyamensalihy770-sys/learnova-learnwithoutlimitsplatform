@@ -62,19 +62,19 @@ function Manage({ userId }: { userId: string }) {
     const p = q.data?.profiles.find((x) => x.id === id);
     return p ? `${p.given_name} ${p.family_name}`.trim() || "Student" : "Student";
   };
-  const input = "w-full border border-border bg-background px-3 py-2 text-sm";
+  const input = "w-full rounded-xl border border-border bg-background px-3 py-2 text-sm";
   return (
     <div className="wrap py-14">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div><div className="eyebrow">Staff</div><h1 className="mt-3 text-6xl">Teaching <em className="text-accent">desk.</em></h1></div>
-        <Link to="/manage/lessons" className="bg-primary px-4 py-3 text-xs font-semibold text-primary-foreground">Edit lessons & resources ↗</Link>
+        <Link to="/manage/lessons" className="rounded-lg bg-primary px-4 py-3 text-xs font-semibold text-primary-foreground">Edit lessons & resources ↗</Link>
       </div>
       <div className="mt-12 grid gap-10 md:grid-cols-2">
         <section>
           <h2 className="text-3xl">Submissions to grade</h2>
           <div className="mt-4 space-y-4">
             {q.data?.subs.map((s) => (
-              <form key={s.id} className="border border-border bg-card p-5" onSubmit={(e) => {
+              <form key={s.id} className="rounded-xl border border-border bg-card p-5" onSubmit={(e) => {
                 e.preventDefault();
                 const f = new FormData(e.currentTarget);
                 grade.mutate({ id: s.id, grade: Number(f.get("grade")), feedback: String(f.get("feedback") ?? "") });
@@ -85,7 +85,7 @@ function Manage({ userId }: { userId: string }) {
                 <div className="mt-3 grid grid-cols-[6rem_1fr_auto] gap-2">
                   <input name="grade" type="number" min={0} max={100} required defaultValue={s.grade ?? ""} aria-label="Grade" className={input} />
                   <input name="feedback" defaultValue={s.feedback ?? ""} placeholder="Feedback" aria-label="Feedback" className={input} />
-                  <button className="bg-primary px-3 text-xs font-semibold text-primary-foreground">Save</button>
+                  <button className="rounded-lg bg-primary px-3 text-xs font-semibold text-primary-foreground">Save</button>
                 </div>
               </form>
             ))}
@@ -94,7 +94,7 @@ function Manage({ userId }: { userId: string }) {
         </section>
         <section>
           <h2 className="text-3xl">Assignments</h2>
-          <form className="mt-4 space-y-2 border border-border bg-card p-5" onSubmit={(e) => {
+          <form className="mt-4 space-y-2 rounded-xl border border-border bg-card p-5" onSubmit={(e) => {
             e.preventDefault();
             const f = new FormData(e.currentTarget);
             const due = String(f.get("due_at") ?? "");
@@ -105,11 +105,11 @@ function Manage({ userId }: { userId: string }) {
             <input name="title" required placeholder="Title" aria-label="Title" className={input} />
             <textarea name="instructions" required placeholder="Instructions" aria-label="Instructions" rows={3} className={input} />
             <input name="due_at" type="date" aria-label="Due date" className={input} />
-            <button className="bg-primary px-4 py-2 text-xs font-semibold text-primary-foreground">Publish assignment</button>
+            <button className="rounded-lg bg-primary px-4 py-2 text-xs font-semibold text-primary-foreground">Publish assignment</button>
           </form>
           <ul className="mt-4 space-y-2">
             {q.data?.assignments.map((a) => (
-              <li key={a.id} className="flex items-center justify-between gap-3 border border-border bg-card p-4 text-sm">
+              <li key={a.id} className="flex items-center justify-between gap-3 rounded-xl border border-border bg-card p-4 text-sm">
                 <span className="min-w-0"><b className="text-primary">{a.title}</b> <span className="text-muted-foreground">· {a.courses?.title} · {a.status}</span></span>
                 <button onClick={() => setStatus.mutate({ id: a.id, status: a.status === "archived" ? "published" : "archived" })} className="shrink-0 text-xs font-semibold text-accent">
                   {a.status === "archived" ? "Republish" : "Archive"}
