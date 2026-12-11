@@ -34,3 +34,4 @@ use the editor.
 - Quiz answers are hidden from students: students read questions via get_quiz_questions() and submit via submit_quiz() which grades server-side. Why: never expose correct_answer.
 - Certificates issue only through issue_certificate() after all published lessons are complete. Why: server-enforced completion rule.
 - Curriculum reads use the browser Supabase client in route loaders (public anon policies on published rows). Why: simple SSR-friendly public pages.
+- Imported legacy accounts wait in legacy_user_imports; link_legacy_user() restores names/roles on first confirmed email sign-up. Why: old password hashes are not migrated.

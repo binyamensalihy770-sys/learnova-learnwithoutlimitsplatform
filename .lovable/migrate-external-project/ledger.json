@@ -22,17 +22,17 @@
  },
  {
   "capability": "records",
-  "source": "self-hosted PostgreSQL",
+  "source": "Neon PostgreSQL",
   "outcome": "migrate",
-  "status": "pending",
-  "next_action": "user to supply CSV/JSON exports; sample curriculum seeded"
+  "status": "done",
+  "next_action": "Neon held no curriculum/learning records; only accounts and roles"
  },
  {
   "capability": "auth identities",
-  "source": "app_users (custom password hashes + sessions)",
+  "source": "Neon app_users (2)",
   "outcome": "migrate",
-  "status": "pending",
-  "next_action": "replaced by Lovable Cloud auth; user export needed"
+  "status": "imported",
+  "next_action": "linked on first confirmed sign-up by email; verify with a real sign-up"
  },
  {
   "capability": "authorization (RBAC roles)",

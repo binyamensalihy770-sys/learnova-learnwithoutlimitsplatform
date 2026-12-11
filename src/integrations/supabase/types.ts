@@ -349,6 +349,40 @@ export type Database = {
           },
         ]
       }
+      legacy_user_imports: {
+        Row: {
+          created_at: string
+          email: string
+          family_name: string
+          given_name: string
+          linked_at: string | null
+          linked_user_id: string | null
+          original_user_id: string
+          roles: Database["public"]["Enums"]["app_role"][]
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          email: string
+          family_name?: string
+          given_name?: string
+          linked_at?: string | null
+          linked_user_id?: string | null
+          original_user_id: string
+          roles?: Database["public"]["Enums"]["app_role"][]
+        }
+        Update: {
+          created_at?: string
+          email?: string
+          family_name?: string
+          given_name?: string
+          linked_at?: string | null
+          linked_user_id?: string | null
+          original_user_id?: string
+          roles?: Database["public"]["Enums"]["app_role"][]
+        }
+        Relationships: []
+      }
       lesson_completions: {
         Row: {
           completed_at: string
@@ -775,6 +809,10 @@ export type Database = {
       }
       is_staff: { Args: { _user_id: string }; Returns: boolean }
       issue_certificate: { Args: { _course_id: string }; Returns: string }
+      link_legacy_user: {
+        Args: { _email: string; _uid: string }
+        Returns: undefined
+      }
       submit_quiz: {
         Args: { _answers: Json; _quiz_id: string }
         Returns: string
