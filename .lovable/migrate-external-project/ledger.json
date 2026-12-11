@@ -1,0 +1,72 @@
+[
+ {
+  "capability": "code: landing, catalog, classrooms, course/unit/topic/lesson pages",
+  "source": "apps/web",
+  "outcome": "migrate",
+  "status": "done",
+  "next_action": "verified in browser (signed out)"
+ },
+ {
+  "capability": "schema: curriculum, enrolments, completions, homework, quizzes, certificates",
+  "source": "infra/postgres/migrations 0001-0005",
+  "outcome": "migrate",
+  "status": "done",
+  "next_action": "sample curriculum seeded"
+ },
+ {
+  "capability": "schema: examinations",
+  "source": "0006_examinations.sql",
+  "outcome": "migrate",
+  "status": "pending",
+  "next_action": "tables + exam pages follow quizzes"
+ },
+ {
+  "capability": "records",
+  "source": "self-hosted PostgreSQL",
+  "outcome": "migrate",
+  "status": "pending",
+  "next_action": "user to supply CSV/JSON exports; sample curriculum seeded"
+ },
+ {
+  "capability": "auth identities",
+  "source": "app_users (custom password hashes + sessions)",
+  "outcome": "migrate",
+  "status": "pending",
+  "next_action": "replaced by Lovable Cloud auth; user export needed"
+ },
+ {
+  "capability": "authorization (RBAC roles)",
+  "source": "roles/role_permissions/user_roles",
+  "outcome": "migrate",
+  "status": "done",
+  "next_action": "staff roles assigned by administrator in user_roles"
+ },
+ {
+  "capability": "file storage",
+  "source": "local disk STORAGE_DIR",
+  "outcome": "migrate",
+  "status": "pending",
+  "next_action": "Cloud storage bucket for uploads"
+ },
+ {
+  "capability": "password reset email",
+  "source": "dev log adapter only",
+  "outcome": "migrate",
+  "status": "done",
+  "next_action": "Cloud auth reset email + /reset-password"
+ },
+ {
+  "capability": "external providers / webhooks / schedules",
+  "source": "none found",
+  "outcome": "none",
+  "status": "verified",
+  "next_action": ""
+ },
+ {
+  "capability": "verification",
+  "source": "",
+  "outcome": "",
+  "status": "partial",
+  "next_action": "signed-in flows not exercised; needs a real account"
+ }
+]

@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Learnova (migrated from code archive)
+- Roles live in public.user_roles (app_role enum); RLS uses has_role / is_staff / can_manage_curriculum. Why: original RBAC, no role data on profiles.
+- Quiz answers are hidden from students: students read questions via get_quiz_questions() and submit via submit_quiz() which grades server-side. Why: never expose correct_answer.
+- Certificates issue only through issue_certificate() after all published lessons are complete. Why: server-enforced completion rule.
+- Curriculum reads use the browser Supabase client in route loaders (public anon policies on published rows). Why: simple SSR-friendly public pages.
