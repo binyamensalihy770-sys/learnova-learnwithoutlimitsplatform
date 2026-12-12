@@ -24,6 +24,7 @@ import { Route as TopicTopicIdRouteImport } from './routes/topic.$topicId'
 import { Route as UnitUnitIdRouteImport } from './routes/unit.$unitId'
 import { Route as AuthenticatedManageIndexRouteImport } from './routes/_authenticated/manage.index'
 import { Route as AuthenticatedManageLessonsRouteImport } from './routes/_authenticated/manage.lessons'
+import { Route as AuthenticatedManageQuizzesRouteImport } from './routes/_authenticated/manage.quizzes'
 import { Route as AuthenticatedQuizQuizIdRouteImport } from './routes/_authenticated/quiz.$quizId'
 
 const IndexRoute = IndexRouteImport.update({
@@ -102,6 +103,12 @@ const AuthenticatedManageLessonsRoute =
     path: '/manage/lessons',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedManageQuizzesRoute =
+  AuthenticatedManageQuizzesRouteImport.update({
+    id: '/manage/quizzes',
+    path: '/manage/quizzes',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedQuizQuizIdRoute = AuthenticatedQuizQuizIdRouteImport.update({
   id: '/quiz/$quizId',
   path: '/quiz/$quizId',
@@ -122,6 +129,7 @@ export interface FileRoutesByFullPath {
   '/topic/$topicId': typeof TopicTopicIdRoute
   '/unit/$unitId': typeof UnitUnitIdRoute
   '/manage/lessons': typeof AuthenticatedManageLessonsRoute
+  '/manage/quizzes': typeof AuthenticatedManageQuizzesRoute
   '/quiz/$quizId': typeof AuthenticatedQuizQuizIdRoute
   '/manage/': typeof AuthenticatedManageIndexRoute
 }
@@ -139,6 +147,7 @@ export interface FileRoutesByTo {
   '/topic/$topicId': typeof TopicTopicIdRoute
   '/unit/$unitId': typeof UnitUnitIdRoute
   '/manage/lessons': typeof AuthenticatedManageLessonsRoute
+  '/manage/quizzes': typeof AuthenticatedManageQuizzesRoute
   '/quiz/$quizId': typeof AuthenticatedQuizQuizIdRoute
   '/manage': typeof AuthenticatedManageIndexRoute
 }
@@ -158,6 +167,7 @@ export interface FileRoutesById {
   '/topic/$topicId': typeof TopicTopicIdRoute
   '/unit/$unitId': typeof UnitUnitIdRoute
   '/_authenticated/manage/lessons': typeof AuthenticatedManageLessonsRoute
+  '/_authenticated/manage/quizzes': typeof AuthenticatedManageQuizzesRoute
   '/_authenticated/quiz/$quizId': typeof AuthenticatedQuizQuizIdRoute
   '/_authenticated/manage/': typeof AuthenticatedManageIndexRoute
 }
@@ -177,6 +187,7 @@ export interface FileRouteTypes {
     | '/topic/$topicId'
     | '/unit/$unitId'
     | '/manage/lessons'
+    | '/manage/quizzes'
     | '/quiz/$quizId'
     | '/manage/'
   fileRoutesByTo: FileRoutesByTo
@@ -194,6 +205,7 @@ export interface FileRouteTypes {
     | '/topic/$topicId'
     | '/unit/$unitId'
     | '/manage/lessons'
+    | '/manage/quizzes'
     | '/quiz/$quizId'
     | '/manage'
   id:
@@ -212,6 +224,7 @@ export interface FileRouteTypes {
     | '/topic/$topicId'
     | '/unit/$unitId'
     | '/_authenticated/manage/lessons'
+    | '/_authenticated/manage/quizzes'
     | '/_authenticated/quiz/$quizId'
     | '/_authenticated/manage/'
   fileRoutesById: FileRoutesById
@@ -337,6 +350,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedManageLessonsRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/manage/quizzes': {
+      id: '/_authenticated/manage/quizzes'
+      path: '/manage/quizzes'
+      fullPath: '/manage/quizzes'
+      preLoaderRoute: typeof AuthenticatedManageQuizzesRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/quiz/$quizId': {
       id: '/_authenticated/quiz/$quizId'
       path: '/quiz/$quizId'
@@ -351,6 +371,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
   AuthenticatedHomeworkRoute: typeof AuthenticatedHomeworkRoute
   AuthenticatedManageLessonsRoute: typeof AuthenticatedManageLessonsRoute
+  AuthenticatedManageQuizzesRoute: typeof AuthenticatedManageQuizzesRoute
   AuthenticatedQuizQuizIdRoute: typeof AuthenticatedQuizQuizIdRoute
   AuthenticatedManageIndexRoute: typeof AuthenticatedManageIndexRoute
 }
@@ -359,6 +380,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
   AuthenticatedHomeworkRoute: AuthenticatedHomeworkRoute,
   AuthenticatedManageLessonsRoute: AuthenticatedManageLessonsRoute,
+  AuthenticatedManageQuizzesRoute: AuthenticatedManageQuizzesRoute,
   AuthenticatedQuizQuizIdRoute: AuthenticatedQuizQuizIdRoute,
   AuthenticatedManageIndexRoute: AuthenticatedManageIndexRoute,
 }
