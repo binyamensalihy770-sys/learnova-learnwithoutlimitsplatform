@@ -3,6 +3,7 @@ import { useSuspenseQuery } from "@tanstack/react-query";
 import { isUuid, lessonQuery } from "@/lib/catalog";
 import { Crumbs } from "@/components/learnova/site-header";
 import { CompleteButton } from "@/components/learnova/complete-button";
+import { LessonFile } from "@/components/learnova/lesson-file";
 
 export const Route = createFileRoute("/lesson/$lessonId")({
   loader: async ({ context, params }) => {
@@ -85,7 +86,7 @@ function LessonPage() {
               {l.learning_resources.map((r) => (
                 <li key={r.id} className="rounded-xl border border-border bg-card p-4">
                   <span className="eyebrow text-accent">{r.resource_type}</span>
-                  {r.external_url ? (
+                  {r.storage_key ? <LessonFile path={r.storage_key} title={r.title} type={r.resource_type} /> : r.external_url ? (
                     <a href={r.external_url} target="_blank" rel="noreferrer" className="mt-1 block font-semibold text-primary hover:text-accent">{r.title} ↗</a>
                   ) : (
                     <p className="mt-1 font-semibold text-primary">{r.title}</p>

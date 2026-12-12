@@ -5,6 +5,7 @@ import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { StaffGate } from "@/components/learnova/staff-gate";
 import type { Section } from "@/lib/catalog";
+import { LessonUpload } from "@/components/learnova/lesson-upload";
 
 export const Route = createFileRoute("/_authenticated/manage/lessons")({
   head: () => ({
@@ -137,6 +138,7 @@ function Editor() {
                               <input name="url" type="url" placeholder="Link (optional)" aria-label="Resource link" className={input} />
                               <button className="rounded-lg bg-primary px-3 text-xs font-semibold text-primary-foreground">Add</button>
                             </form>
+                            <LessonUpload lessonId={l.id} position={l.learning_resources.length} onSaved={refresh} />
                           </div>
                         </div>
                       )}

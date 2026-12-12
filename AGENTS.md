@@ -35,3 +35,6 @@ use the editor.
 - Certificates issue only through issue_certificate() after all published lessons are complete. Why: server-enforced completion rule.
 - Curriculum reads use the browser Supabase client in route loaders (public anon policies on published rows). Why: simple SSR-friendly public pages.
 - Imported legacy accounts wait in legacy_user_imports; link_legacy_user() restores names/roles on first confirmed email sign-up. Why: old password hashes are not migrated.
+- Store lesson media in the private lesson-files bucket, referenced by learning_resources.storage_key; authorize published readers and curriculum editors with storage policies. Why: signed URLs preserve draft privacy.
+- Store homework attachments under homework-files/<student-id>/<assignment-id>; only the owner and staff may read them. Why: uploaded student work must stay private.
+- Import quiz JSON through a validated staff editor and retain answer keys only in staff-readable quiz_questions. Why: uploaded quizzes must use the existing server-side grading path.

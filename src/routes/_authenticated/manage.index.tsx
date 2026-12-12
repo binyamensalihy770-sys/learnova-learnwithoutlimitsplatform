@@ -3,6 +3,8 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { StaffGate } from "@/components/learnova/staff-gate";
+import { HomeworkFiles } from "@/components/learnova/homework-files";
+import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/_authenticated/manage/")({
   head: () => ({
@@ -67,7 +69,10 @@ function Manage({ userId }: { userId: string }) {
     <div className="wrap py-14">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div><div className="eyebrow">Staff</div><h1 className="mt-3 text-6xl">Teaching <em className="text-accent">desk.</em></h1></div>
-        <Link to="/manage/lessons" className="rounded-lg bg-primary px-4 py-3 text-xs font-semibold text-primary-foreground">Edit lessons & resources ↗</Link>
+        <div className="flex flex-wrap gap-2">
+          <Button asChild variant="outline"><Link to="/manage/quizzes">Quizzes ↗</Link></Button>
+          <Button asChild><Link to="/manage/lessons">Edit lessons & resources ↗</Link></Button>
+        </div>
       </div>
       <div className="mt-12 grid gap-10 md:grid-cols-2">
         <section>
@@ -82,6 +87,7 @@ function Manage({ userId }: { userId: string }) {
                 <span className="eyebrow">{s.assignments?.title} · {s.status}</span>
                 <p className="mt-1 font-semibold text-primary">{name(s.student_user_id)}</p>
                 <p className="mt-2 text-sm">{s.answer_text}</p>
+                <HomeworkFiles userId={s.student_user_id} assignmentId={s.assignment_id} />
                 <div className="mt-3 grid grid-cols-[6rem_1fr_auto] gap-2">
                   <input name="grade" type="number" min={0} max={100} required defaultValue={s.grade ?? ""} aria-label="Grade" className={input} />
                   <input name="feedback" defaultValue={s.feedback ?? ""} placeholder="Feedback" aria-label="Feedback" className={input} />
