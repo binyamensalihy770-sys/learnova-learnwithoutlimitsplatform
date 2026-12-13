@@ -29,6 +29,13 @@
       "when": 1797157835134,
       "tag": "0003_activate_learning_file_access",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1797158831832,
+      "tag": "0004_restrict_draft_units_and_topics",
+      "breakpoints": true
     }
   ]
 }
