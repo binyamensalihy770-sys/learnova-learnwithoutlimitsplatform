@@ -1,5 +1,5 @@
 # Requested learning tools
-- [ ] Teaching representative role: upload lessons, create quizzes, review homework; no role assignment — activation blocked by database failure.
-- [ ] Homework file submissions — prepare UI; storage setup blocked by database I/O error.
-- [ ] Lesson video/PDF uploads — prepare UI; storage setup blocked by database I/O error.
-- [ ] Quiz creation and file import — implement staff editor; live verification blocked by database.
+- [ ] Teaching representative role: upload lessons, create quizzes, review homework; no role assignment — separate unfinished request.
+- [x] Homework file submissions — private storage activated; student PDF submission, download, and denied public access verified.
+- [x] Lesson video/PDF uploads — private storage activated; editor PDF upload and download verified; MP4/WebM validation tests passed.
+- [ ] Quiz creation and file import — staff editor prepared; signed-in import verification remains a separate task.

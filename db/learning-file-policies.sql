@@ -1,5 +1,5 @@
--- Pending activation: storage creation and this change were blocked by a database service failure.
--- Create private lesson-files and homework-files buckets through the Storage API first.
+-- Applied through drizzle/migrations/0003_activate_learning_file_access.sql.
+-- Private lesson-files and homework-files buckets were created through the Storage API.
 -- Both buckets allow files up to 50 MB; lesson-files accepts PDF/MP4/WebM,
 -- homework-files also accepts JPEG/PNG.
 create policy "lesson files public read" on storage.objects for select to anon
