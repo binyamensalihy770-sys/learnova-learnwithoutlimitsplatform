@@ -36,6 +36,13 @@
       "when": 1797158831832,
       "tag": "0004_restrict_draft_units_and_topics",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1797235132550,
+      "tag": "0005_restrict_lesson_files_to_enrolled",
+      "breakpoints": true
     }
   ]
 }
