@@ -1,66 +1,212 @@
 import { Link, useLocation, useNavigate } from "@tanstack/react-router";
 import { useQueryClient } from "@tanstack/react-query";
-import { useEffect, useState, type ReactNode } from "react";
-import { Menu, X } from "lucide-react";
+import { useEffect, useState, type ComponentType, type ReactNode } from "react";
+import {
+  BookOpen,
+  CalendarDays,
+  ChevronDown,
+  ClipboardList,
+  House,
+  LayoutGrid,
+  LineChart,
+  LogOut,
+  Menu,
+  ShieldCheck,
+  X,
+} from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
-import { isStaffRole, useRoles, useSession } from "@/lib/auth";
+import {
+  initialsOf,
+  isStaffRole,
+  primaryRoleLabel,
+  useProfile,
+  useRoles,
+  useSession,
+} from "@/lib/auth";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { cn } from "@/lib/utils";
 
-export function BrandMark() {
+export function BrandMark({ compact = false }: { compact?: boolean }) {
   return (
-    <span className="inline-flex items-center gap-2.5 font-sans text-xl font-bold tracking-tight text-primary">
-      <span className="grid h-8 w-8 place-items-center bg-primary text-lg text-primary-foreground">
-        ✳
+    <span className="inline-flex items-center gap-2.5 font-display text-xl font-bold tracking-tight text-foreground">
+      <span className="relative grid h-9 w-9 place-items-center rounded-xl bg-primary font-display text-lg font-bold text-primary-foreground shadow-sm">
+        L
+        <span
+          aria-hidden="true"
+          className="absolute -right-1 -bottom-1 h-3 w-3 rounded-full border-2 border-background bg-highlight"
+        />
       </span>
-      learnova
+      {!compact && <span>learnova</span>}
     </span>
   );
 }
 
-const learnerItems = [
-  { to: "/dashboard", label: "Dashboard" },
-  { to: "/timetables", label: "Timetable" },
-  { to: "/progress", label: "Performance" },
-  { to: "/homework", label: "Homework" },
-] as const;
-
-type NavTarget = (typeof learnerItems)[number]["to"] | "/catalog" | "/manage";
-
-function NavLink({
-  to,
-  children,
-  base,
-  active,
-  inactive,
-}: {
+type NavTarget = "/dashboard" | "/catalog" | "/timetables" | "/progress" | "/homework" | "/manage";
+type NavItem = {
   to: NavTarget;
-  children: ReactNode;
-  base: string;
-  active: string;
-  inactive: string;
-}) {
+  label: string;
+  short: string;
+  icon: ComponentType<{ className?: string }>;
+};
+
+const items = {
+  home: { to: "/dashboard", label: "Dashboard", short: "Home", icon: House },
+  catalog: { to: "/catalog", label: "Courses", short: "Courses", icon: BookOpen },
+  timetable: { to: "/timetables", label: "Timetable", short: "Schedule", icon: CalendarDays },
+  progress: { to: "/progress", label: "Performance", short: "Progress", icon: LineChart },
+  homework: { to: "/homework", label: "Homework", short: "Homework", icon: ClipboardList },
+  manage: { to: "/manage", label: "Staff desk", short: "Desk", icon: ShieldCheck },
+} satisfies Record<string, NavItem>;
+
+function useNavModel() {
+  const { user, ready } = useSession();
+  const roles = useRoles(user?.id).data ?? [];
+  const profile = useProfile(user?.id).data;
+  const staff = isStaffRole(roles);
+  const desktop: NavItem[] = user
+    ? [
+        items.home,
+        items.catalog,
+        items.timetable,
+        items.progress,
+        items.homework,
+        ...(staff ? [items.manage] : []),
+      ]
+    : [items.catalog];
+  const tabs: NavItem[] = staff
+    ? [items.home, items.manage, items.timetable, items.progress, items.catalog]
+    : [items.home, items.catalog, items.timetable, items.homework, items.progress];
+  return { user, ready, roles, profile, staff, desktop, tabs };
+}
+
+function useSignOut() {
+  const qc = useQueryClient();
+  const navigate = useNavigate();
+  return async () => {
+    await qc.cancelQueries();
+    qc.clear();
+    await supabase.auth.signOut();
+    navigate({ to: "/auth", replace: true });
+  };
+}
+
+function TopLink({ item }: { item: NavItem }) {
   return (
     <Link
-      to={to}
-      className={base}
-      inactiveProps={{ className: inactive }}
-      activeProps={{ className: active, "aria-current": "page" }}
+      to={item.to}
+      className="rounded-full px-3.5 py-2 text-sm font-medium"
+      inactiveProps={{
+        className: "text-muted-foreground hover:bg-secondary hover:text-foreground",
+      }}
+      activeProps={{ className: "bg-secondary text-secondary-foreground", "aria-current": "page" }}
+      activeOptions={{ exact: item.to === "/dashboard" }}
     >
-      {children}
+      {item.label}
     </Link>
   );
 }
 
-const desktopLink = "rounded-lg px-3 py-3 text-xs hover:text-accent";
-const mobileLink = "rounded-lg px-3 py-3 text-sm hover:text-accent";
+function Avatar({ name, className }: { name: string; className?: string }) {
+  return (
+    <span
+      aria-hidden="true"
+      className={cn(
+        "grid h-9 w-9 shrink-0 place-items-center rounded-full bg-ink font-display text-sm font-semibold text-ink-foreground",
+        className,
+      )}
+    >
+      {initialsOf(name)}
+    </span>
+  );
+}
+
+function UserMenu({
+  name,
+  email,
+  role,
+  staff,
+}: {
+  name: string;
+  email: string;
+  role: string;
+  staff: boolean;
+}) {
+  const signOut = useSignOut();
+  const itemClass = "cursor-pointer rounded-lg py-2 focus:bg-secondary focus:text-foreground";
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger
+        className="flex items-center gap-2 rounded-full border border-border bg-card py-1 pr-2 pl-1 text-left hover:border-primary/40"
+        aria-label="Account menu"
+      >
+        <Avatar name={name} className="h-8 w-8" />
+        <span className="hidden min-w-0 flex-col leading-tight lg:flex">
+          <span className="max-w-32 truncate text-sm font-semibold text-foreground">{name}</span>
+          <span className="text-xs text-muted-foreground">{role}</span>
+        </span>
+        <ChevronDown className="hidden h-4 w-4 text-muted-foreground md:block" aria-hidden="true" />
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="end" className="w-64 rounded-2xl p-2">
+        <DropdownMenuLabel className="flex items-center gap-3 p-2">
+          <Avatar name={name} />
+          <span className="min-w-0">
+            <span className="block truncate text-sm font-semibold text-foreground">{name}</span>
+            <span className="block truncate text-xs font-normal text-muted-foreground">
+              {email}
+            </span>
+          </span>
+        </DropdownMenuLabel>
+        <DropdownMenuSeparator />
+        <DropdownMenuItem asChild className={itemClass}>
+          <Link to="/dashboard">
+            <House className="h-4 w-4" aria-hidden="true" />
+            My dashboard
+          </Link>
+        </DropdownMenuItem>
+        <DropdownMenuItem asChild className={itemClass}>
+          <Link to="/homework">
+            <ClipboardList className="h-4 w-4" aria-hidden="true" />
+            Homework
+          </Link>
+        </DropdownMenuItem>
+        {staff && (
+          <DropdownMenuItem asChild className={itemClass}>
+            <Link to="/manage">
+              <ShieldCheck className="h-4 w-4" aria-hidden="true" />
+              Staff desk
+            </Link>
+          </DropdownMenuItem>
+        )}
+        <DropdownMenuItem asChild className={itemClass}>
+          <Link to="/verify">
+            <LayoutGrid className="h-4 w-4" aria-hidden="true" />
+            Verify a certificate
+          </Link>
+        </DropdownMenuItem>
+        <DropdownMenuSeparator />
+        <DropdownMenuItem
+          onSelect={signOut}
+          className={cn(itemClass, "text-destructive focus:text-destructive")}
+        >
+          <LogOut className="h-4 w-4" aria-hidden="true" />
+          Sign out
+        </DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  );
+}
 
 export function SiteHeader() {
-  const { user, ready } = useSession();
-  const roles = useRoles(user?.id);
-  const staff = isStaffRole(roles.data ?? []);
+  const { user, ready, roles, profile, staff, desktop } = useNavModel();
   const [open, setOpen] = useState(false);
   const location = useLocation();
-  const qc = useQueryClient();
-  const navigate = useNavigate();
 
   useEffect(() => setOpen(false), [location.pathname]);
 
@@ -73,151 +219,147 @@ export function SiteHeader() {
     return () => document.removeEventListener("keydown", onKeyDown);
   }, [open]);
 
-  async function signOut() {
-    await qc.cancelQueries();
-    qc.clear();
-    await supabase.auth.signOut();
-    navigate({ to: "/auth", replace: true });
-  }
+  const name = profile?.fullName || user?.email?.split("@")[0] || "";
 
   return (
-    <header className="border-b border-border">
-      <div className="wrap flex h-20 items-center justify-between gap-4">
-        <Link to="/" aria-label="Learnova home" className="rounded-lg">
+    <header className="sticky top-0 z-40 border-b border-border bg-background/85 backdrop-blur-md supports-[backdrop-filter]:bg-background/70">
+      <div className="wrap flex h-16 items-center justify-between gap-4 md:h-[4.5rem]">
+        <Link to={user ? "/dashboard" : "/"} aria-label="Learnova home" className="rounded-xl">
           <BrandMark />
         </Link>
 
         <nav aria-label="Main navigation" className="hidden items-center gap-1 md:flex">
-          <NavLink
-            to="/catalog"
-            base={desktopLink}
-            inactive="text-muted-foreground"
-            active="font-semibold text-primary"
-          >
-            Course catalog
-          </NavLink>
-          {user &&
-            learnerItems.map((item) => (
-              <NavLink
-                key={item.to}
-                to={item.to}
-                base={desktopLink}
-                inactive="text-muted-foreground"
-                active="font-semibold text-primary"
-              >
-                {item.label}
-              </NavLink>
-            ))}
-          {user && staff && (
-            <NavLink
-              to="/manage"
-              base={desktopLink}
-              inactive="text-muted-foreground"
-              active="font-semibold text-primary"
-            >
-              Staff desk
-            </NavLink>
-          )}
+          {desktop.map((item) => (
+            <TopLink key={item.to} item={item} />
+          ))}
         </nav>
 
         <div className="flex items-center gap-2">
           {ready && !user && (
             <>
-              <Link to="/auth" className="rounded-lg px-4 py-3 text-xs font-semibold text-primary">
+              <Link
+                to="/auth"
+                className="hidden rounded-full px-4 py-2 text-sm font-semibold text-foreground hover:bg-secondary sm:block"
+              >
                 Log in
               </Link>
               <Link
                 to="/auth"
                 search={{ mode: "register" }}
-                className="rounded-lg bg-primary px-4 py-3 text-xs font-semibold text-primary-foreground hover:bg-primary/90"
+                className="rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground shadow-sm hover:bg-primary/90"
               >
-                Join Learnova ↗
+                Join Learnova
               </Link>
+              <button
+                type="button"
+                onClick={() => setOpen((value) => !value)}
+                aria-expanded={open}
+                aria-controls="site-menu"
+                aria-label={open ? "Close menu" : "Open menu"}
+                className="grid h-10 w-10 place-items-center rounded-full border border-border text-foreground md:hidden"
+              >
+                {open ? (
+                  <X className="h-5 w-5" aria-hidden="true" />
+                ) : (
+                  <Menu className="h-5 w-5" aria-hidden="true" />
+                )}
+              </button>
             </>
           )}
           {user && (
-            <button
-              onClick={signOut}
-              className="hidden rounded-lg px-4 py-3 text-xs font-semibold text-primary md:block"
-            >
-              Sign out
-            </button>
+            <UserMenu
+              name={name}
+              email={profile?.email ?? user.email ?? ""}
+              role={primaryRoleLabel(roles)}
+              staff={staff}
+            />
           )}
-          <button
-            type="button"
-            onClick={() => setOpen((value) => !value)}
-            aria-expanded={open}
-            aria-controls="site-menu"
-            aria-label={open ? "Close menu" : "Open menu"}
-            className="grid h-11 w-11 place-items-center rounded-lg border border-border text-primary md:hidden"
-          >
-            {open ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
-          </button>
         </div>
       </div>
 
-      <div id="site-menu" hidden={!open} className="border-t border-border md:hidden">
-        <nav aria-label="Mobile navigation" className="wrap flex flex-col py-2">
-          <NavLink
-            to="/catalog"
-            base={mobileLink}
-            inactive="font-semibold text-primary"
-            active="font-semibold text-accent"
-          >
-            Course catalog
-          </NavLink>
-          {user &&
-            learnerItems.map((item) => (
-              <NavLink
-                key={item.to}
-                to={item.to}
-                base={mobileLink}
-                inactive="font-semibold text-primary"
-                active="font-semibold text-accent"
-              >
-                {item.label}
-              </NavLink>
-            ))}
-          {user && staff && (
-            <NavLink
-              to="/manage"
-              base={mobileLink}
-              inactive="font-semibold text-primary"
-              active="font-semibold text-accent"
+      {!user && (
+        <div
+          id="site-menu"
+          hidden={!open}
+          className="border-t border-border bg-background md:hidden"
+        >
+          <nav aria-label="Mobile navigation" className="wrap flex flex-col gap-1 py-3">
+            <Link
+              to="/catalog"
+              className="rounded-xl px-3 py-3 text-base font-semibold text-foreground hover:bg-secondary"
             >
-              Staff desk
-            </NavLink>
-          )}
-          {user && (
-            <button
-              onClick={signOut}
-              className="rounded-lg px-3 py-3 text-left text-sm font-semibold text-primary hover:text-accent"
+              Course catalog
+            </Link>
+            <Link
+              to="/verify"
+              className="rounded-xl px-3 py-3 text-base font-semibold text-foreground hover:bg-secondary"
             >
-              Sign out
-            </button>
-          )}
-          {ready && !user && (
+              Verify a certificate
+            </Link>
             <Link
               to="/auth"
-              className="rounded-lg px-3 py-3 text-sm font-semibold text-primary hover:text-accent"
+              className="rounded-xl px-3 py-3 text-base font-semibold text-foreground hover:bg-secondary"
             >
-              Log in or join
+              Log in
             </Link>
-          )}
-        </nav>
-      </div>
+          </nav>
+        </div>
+      )}
     </header>
   );
 }
 
-export function SiteFooter() {
+/** App-style bottom tab bar shown to signed-in users on small screens. */
+export function MobileTabBar() {
+  const { user, tabs } = useNavModel();
+  if (!user) return null;
   return (
-    <footer className="mt-24 border-t border-border">
-      <div className="wrap flex flex-wrap items-center justify-between gap-4 py-10 text-xs text-muted-foreground">
-        <BrandMark />
-        <span>Learning, with intention.</span>
-        <nav aria-label="Footer">
-          <Link to="/verify" className="hover:text-accent">
+    <>
+      <div aria-hidden="true" className="pb-tabbar md:hidden" />
+      <nav
+        aria-label="App navigation"
+        className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-card/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md md:hidden"
+      >
+        <ul className="mx-auto grid max-w-lg grid-cols-5 px-2 pt-2 pb-2">
+          {tabs.map((item) => {
+            const Icon = item.icon;
+            return (
+              <li key={item.to}>
+                <Link
+                  to={item.to}
+                  activeOptions={{ exact: item.to === "/dashboard" }}
+                  className="group flex flex-col items-center gap-1 rounded-xl py-1.5 text-[11px] font-semibold"
+                  inactiveProps={{ className: "text-muted-foreground" }}
+                  activeProps={{ className: "text-primary", "aria-current": "page" }}
+                >
+                  <span className="grid h-8 w-14 place-items-center rounded-full transition-colors group-aria-[current=page]:bg-secondary">
+                    <Icon className="h-5 w-5" aria-hidden="true" />
+                  </span>
+                  {item.short}
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+      </nav>
+    </>
+  );
+}
+
+export function SiteFooter() {
+  const { user } = useSession();
+  return (
+    <footer className={cn("mt-24 border-t border-border bg-card", user && "hidden md:block")}>
+      <div className="wrap flex flex-col gap-6 py-10 text-sm text-muted-foreground md:flex-row md:items-center md:justify-between">
+        <div className="flex flex-col gap-2">
+          <BrandMark />
+          <span>Learn without limits.</span>
+        </div>
+        <nav aria-label="Footer" className="flex flex-wrap gap-x-6 gap-y-2">
+          <Link to="/catalog" className="hover:text-primary">
+            Course catalog
+          </Link>
+          <Link to="/verify" className="hover:text-primary">
             Verify a certificate
           </Link>
         </nav>
@@ -238,13 +380,13 @@ export function Crumbs({
         <span key={idx} className="flex gap-2">
           {i.to ? (
             // eslint-disable-next-line @typescript-eslint/no-explicit-any
-            <Link to={i.to as any} params={i.params as any} className="hover:text-accent">
+            <Link to={i.to as any} params={i.params as any} className="hover:text-primary">
               {i.label}
             </Link>
           ) : (
             <span
               aria-current={idx === items.length - 1 ? "page" : undefined}
-              className="text-primary"
+              className="text-foreground"
             >
               {i.label}
             </span>
@@ -254,4 +396,8 @@ export function Crumbs({
       ))}
     </nav>
   );
+}
+
+export function PageShell({ children, className }: { children: ReactNode; className?: string }) {
+  return <div className={cn("wrap py-8 md:py-12", className)}>{children}</div>;
 }
