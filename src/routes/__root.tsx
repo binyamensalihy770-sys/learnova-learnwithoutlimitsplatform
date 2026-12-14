@@ -11,7 +11,7 @@ import {
 import { useEffect, type ReactNode } from "react";
 import { Toaster } from "@/components/ui/sonner";
 import { supabase } from "@/integrations/supabase/client";
-import { SiteFooter, SiteHeader } from "@/components/learnova/site-header";
+import { MobileTabBar, SiteFooter, SiteHeader } from "@/components/learnova/site-header";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
@@ -83,12 +83,21 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     // twitter:image here: every page without its own would inherit the root's preview image.
     meta: [
       { charSet: "utf-8" },
-      { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Learnova — an education with direction" },
-      { name: "description", content: "Learnova is an independent online school for the sciences and mathematics." },
+      { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
+      { name: "theme-color", content: "#f5f7fc" },
+      { title: "Learnova — Learn without limits" },
+      {
+        name: "description",
+        content:
+          "Learnova is a digital learning platform for biology, chemistry, physics and mathematics — with personal dashboards for students, teachers and school leaders.",
+      },
       { name: "author", content: "Learnova" },
-      { property: "og:title", content: "Learnova — an education with direction" },
-      { property: "og:description", content: "Learnova is an independent online school for the sciences and mathematics." },
+      { property: "og:title", content: "Learnova — Learn without limits" },
+      {
+        property: "og:description",
+        content:
+          "Learnova is a digital learning platform for biology, chemistry, physics and mathematics — with personal dashboards for students, teachers and school leaders.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:site", content: "@Lovable" },
@@ -103,7 +112,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=DM+Sans:wght@400;500;600;700&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Figtree:wght@400;500;600;700&display=swap",
       },
     ],
   }),
@@ -115,7 +124,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" className="bg-background">
       <head>
         <HeadContent />
       </head>
@@ -153,7 +162,8 @@ function RootComponent() {
         <Outlet />
       </main>
       <SiteFooter />
-      <Toaster />
+      <MobileTabBar />
+      <Toaster position="top-center" richColors closeButton />
     </QueryClientProvider>
   );
 }
