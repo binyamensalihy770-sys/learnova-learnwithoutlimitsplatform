@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
+import { canManageCurriculum, isStaffRole, useRoles } from "@/lib/auth";
 
 export const Route = createFileRoute("/_authenticated/dashboard")({
   head: () => ({
@@ -39,10 +40,25 @@ function Dashboard() {
     },
   });
   const d = q.data;
+  const roles = useRoles(userId).data ?? [];
+  const staff = isStaffRole(roles);
+  const email = useQuery({ queryKey: ["me-email"], queryFn: async () => (await supabase.auth.getUser()).data.user?.email ?? "" }).data ?? "";
+  const name = d?.profile?.given_name || email.split("@")[0];
+  const badge = roles.includes("administrator") ? "Administrator" : staff ? "Staff" : "Student";
   return (
     <div className="wrap py-14">
-      <div className="eyebrow">Student dashboard</div>
-      <h1 className="mt-3 text-6xl">Hello{d?.profile?.given_name ? `, ${d.profile.given_name}` : ""}.</h1>
+      <span className="rounded-full bg-accent px-3 py-1 text-xs font-semibold text-primary-foreground">{badge}</span>
+      <h1 className="mt-3 text-6xl">Welcome back{name ? `, ${name}` : ""}.</h1>
+      {staff && (
+        <section className="mt-10 rounded-xl border border-border bg-card p-6">
+          <h2 className="text-3xl">Staff desk</h2>
+          <div className="mt-4 flex flex-wrap gap-3">
+            <Link to="/manage" className="rounded-lg bg-primary px-4 py-3 text-xs font-semibold text-primary-foreground">Review homework ↗</Link>
+            {canManageCurriculum(roles) && <Link to="/manage/lessons" className="rounded-lg bg-primary px-4 py-3 text-xs font-semibold text-primary-foreground">Edit lessons & uploads ↗</Link>}
+            {canManageCurriculum(roles) && <Link to="/manage/quizzes" className="rounded-lg bg-primary px-4 py-3 text-xs font-semibold text-primary-foreground">Manage quizzes ↗</Link>}
+          </div>
+        </section>
+      )}
       {q.isLoading && <p className="mt-8 text-sm text-muted-foreground">Loading your studies…</p>}
       {d && (
         <div className="mt-12 grid gap-10 md:grid-cols-[1fr_340px]">
