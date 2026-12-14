@@ -32,7 +32,7 @@ function UnitPage() {
   return (
     <div className="wrap pb-10">
       <Crumbs items={[{ label: "Catalog", to: "/catalog" }, { label: u.courses?.title ?? "", to: "/course/$slug", params: { slug: u.courses?.slug ?? "" } }, { label: u.title }]} />
-      <h1 className="text-6xl">{u.title}</h1>
+      <h1 className="text-4xl leading-tight md:text-6xl">{u.title}</h1>
       {u.description && <p className="mt-4 text-muted-foreground">{u.description}</p>}
       <div className="mt-10 grid gap-6 md:grid-cols-2">
         {u.topics.map((t, i) => (

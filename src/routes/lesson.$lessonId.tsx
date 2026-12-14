@@ -52,7 +52,7 @@ function LessonPage() {
       <div className="grid gap-12 md:grid-cols-[1fr_300px]">
         <article>
           <span className="eyebrow">{l.lesson_type} · {l.estimated_minutes ?? "—"} min</span>
-          <h1 className="mt-3 text-6xl leading-none">{l.title}</h1>
+          <h1 className="mt-3 text-4xl leading-tight md:text-6xl">{l.title}</h1>
           <p className="mt-5 text-lg text-muted-foreground">{l.summary}</p>
           {l.objectives.length > 0 && (
             <section className="mt-10 border-l-2 border-accent pl-6">

@@ -68,7 +68,7 @@ function Manage({ userId }: { userId: string }) {
   return (
     <div className="wrap py-14">
       <div className="flex flex-wrap items-end justify-between gap-4">
-        <div><div className="eyebrow">Staff</div><h1 className="mt-3 text-6xl">Teaching <em className="text-accent">desk.</em></h1></div>
+        <div><div className="eyebrow">Staff</div><h1 className="mt-3 text-4xl leading-tight md:text-6xl">Teaching <em className="text-accent">desk.</em></h1></div>
         <div className="flex flex-wrap gap-2">
           <Button asChild variant="outline"><Link to="/manage/quizzes">Quizzes ↗</Link></Button>
           <Button asChild><Link to="/manage/lessons">Edit lessons & resources ↗</Link></Button>

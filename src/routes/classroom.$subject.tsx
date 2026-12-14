@@ -39,7 +39,7 @@ function Classroom() {
       <Crumbs items={[{ label: "Catalog", to: "/catalog" }, { label: s?.display_name ?? subject }]} />
       <div className="flex items-center gap-4">
         <span className={`grid h-14 w-14 place-items-center text-2xl text-primary-foreground ${toneFor(s?.color)}`}>{s?.icon}</span>
-        <h1 className="text-6xl">{s?.display_name} <em className="text-accent">classroom</em></h1>
+        <h1 className="text-4xl leading-tight md:text-6xl">{s?.display_name} <em className="text-accent">classroom</em></h1>
       </div>
       <p className="mt-4 max-w-xl text-muted-foreground">{s?.description}</p>
       <div className="mt-12 grid gap-6 md:grid-cols-2">

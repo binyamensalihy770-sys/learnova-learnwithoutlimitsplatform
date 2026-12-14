@@ -1,12 +1,15 @@
+import { useState } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useQueryClient } from "@tanstack/react-query";
+import { Menu, X } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
-import { isStaffRole, useRoles, useSession } from "@/lib/auth";
+import { canManageCurriculum, isStaffRole, useRoles, useSession } from "@/lib/auth";
+import { MobileNav } from "./mobile-nav";
 
 export function BrandMark() {
   return (
     <span className="inline-flex items-center gap-2.5 font-sans text-xl font-bold tracking-tight text-primary">
-      <span className="grid h-8 w-8 place-items-center bg-primary text-lg text-primary-foreground">✳</span>
+      <span className="grid h-8 w-8 place-items-center rounded-lg bg-primary text-lg text-primary-foreground">✳</span>
       learnova
     </span>
   );
@@ -17,45 +20,78 @@ export function SiteHeader() {
   const roles = useRoles(user?.id);
   const qc = useQueryClient();
   const navigate = useNavigate();
+  const [open, setOpen] = useState(false);
+
+  const staff = isStaffRole(roles.data ?? []);
+  const curriculum = canManageCurriculum(roles.data ?? []);
+
+  const links = [
+    { to: "/catalog", label: "Course catalog" },
+    user && { to: "/dashboard", label: "Dashboard" },
+    user && { to: "/homework", label: "Homework" },
+    user && staff && { to: "/manage", label: "Staff" },
+  ].filter(Boolean) as { to: string; label: string }[];
 
   async function signOut() {
     await qc.cancelQueries();
     qc.clear();
     await supabase.auth.signOut();
+    setOpen(false);
     navigate({ to: "/auth", replace: true });
   }
 
   return (
-    <header className="border-b border-border">
-      <div className="wrap flex h-20 items-center justify-between gap-4">
-        <Link to="/" aria-label="Learnova home"><BrandMark /></Link>
-        <nav aria-label="Main navigation" className="hidden gap-8 text-xs text-muted-foreground md:flex">
-          <Link to="/catalog" className="hover:text-accent">Course catalog</Link>
-          {user && <Link to="/dashboard" className="hover:text-accent">Dashboard</Link>}
-          {user && <Link to="/homework" className="hover:text-accent">Homework</Link>}
-          {user && isStaffRole(roles.data ?? []) && <Link to="/manage" className="hover:text-accent">Staff</Link>}
-        </nav>
-        <div className="flex items-center gap-2">
-          {ready && !user && (
-            <>
-              <Link to="/auth" className="px-4 py-3 text-xs font-semibold text-primary">Log in</Link>
-              <Link to="/auth" search={{ mode: "register" }} className="rounded-lg bg-primary px-4 py-3 text-xs font-semibold text-primary-foreground hover:bg-primary/90">
-                Join Learnova ↗
-              </Link>
-            </>
-          )}
-          {user && (
-            <button onClick={signOut} className="px-4 py-3 text-xs font-semibold text-primary">Sign out</button>
-          )}
+    <>
+      <header className="sticky top-0 z-50 border-b border-border bg-background/85 backdrop-blur-md">
+        <div className="wrap flex h-16 items-center justify-between gap-4 md:h-20">
+          <Link to="/" aria-label="Learnova home" onClick={() => setOpen(false)}><BrandMark /></Link>
+          <nav aria-label="Main navigation" className="hidden gap-8 text-xs text-muted-foreground md:flex">
+            {links.map((l) => (
+              <Link key={l.to} to={l.to} className="transition-colors hover:text-accent" activeProps={{ className: "text-accent" }}>{l.label}</Link>
+            ))}
+          </nav>
+          <div className="flex items-center gap-2">
+            {ready && !user && (
+              <>
+                <Link to="/auth" className="px-3 py-2.5 text-xs font-semibold text-primary sm:px-4">Log in</Link>
+                <Link to="/auth" search={{ mode: "register" }} className="hidden rounded-lg bg-primary px-4 py-2.5 text-xs font-semibold text-primary-foreground hover:bg-primary/90 sm:inline-flex">
+                  Join Learnova
+                </Link>
+              </>
+            )}
+            {user && (
+              <button onClick={signOut} className="hidden rounded-lg border border-border px-4 py-2.5 text-xs font-semibold text-primary hover:border-primary md:inline-flex">Sign out</button>
+            )}
+            <button className="grid h-10 w-10 place-items-center rounded-lg text-primary md:hidden" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} onClick={() => setOpen((o) => !o)}>
+              {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            </button>
+          </div>
         </div>
-      </div>
-    </header>
+        {open && (
+          <div className="animate-fade-in border-t border-border bg-card md:hidden">
+            <nav aria-label="Mobile menu" className="wrap flex flex-col py-3">
+              {links.map((l) => (
+                <Link key={l.to} to={l.to} onClick={() => setOpen(false)} className="rounded-lg px-2 py-3 text-sm font-medium text-foreground hover:bg-secondary">{l.label}</Link>
+              ))}
+              {user && curriculum && (
+                <Link to="/manage/lessons" onClick={() => setOpen(false)} className="rounded-lg px-2 py-3 text-sm font-medium text-foreground hover:bg-secondary">Lessons &amp; resources</Link>
+              )}
+              {user && <button onClick={signOut} className="rounded-lg px-2 py-3 text-left text-sm font-medium text-destructive">Sign out</button>}
+              {ready && !user && (
+                <Link to="/auth" search={{ mode: "register" }} onClick={() => setOpen(false)} className="mt-2 rounded-lg bg-primary px-4 py-3 text-center text-xs font-semibold text-primary-foreground">Join Learnova</Link>
+              )}
+            </nav>
+          </div>
+        )}
+      </header>
+      <MobileNav />
+    </>
   );
 }
 
 export function SiteFooter() {
   return (
-    <footer className="mt-24 border-t border-border">
+    <footer className="mt-24 border-t border-border pb-20 md:pb-0">
       <div className="wrap flex flex-wrap items-center justify-between gap-4 py-10 text-xs text-muted-foreground">
         <BrandMark />
         <span>Learning, with intention.</span>

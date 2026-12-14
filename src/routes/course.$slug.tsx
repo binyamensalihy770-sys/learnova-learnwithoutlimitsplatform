@@ -36,7 +36,7 @@ function CoursePage() {
       <div className="grid gap-10 md:grid-cols-[1fr_320px]">
         <div>
           <span className="eyebrow">{c.code} · {c.grade_levels?.display_name}</span>
-          <h1 className="mt-3 text-6xl leading-none">{c.title}</h1>
+          <h1 className="mt-3 text-4xl leading-tight md:text-6xl">{c.title}</h1>
           <p className="mt-5 max-w-xl text-muted-foreground">{c.description}</p>
           <ol className="mt-12 space-y-8">
             {c.units.map((u, i) => (

@@ -38,7 +38,7 @@ function TopicPage() {
         { label: t.units?.title ?? "", to: "/unit/$unitId", params: { unitId: t.units?.id ?? "" } },
         { label: t.title },
       ]} />
-      <h1 className="text-6xl">{t.title}</h1>
+      <h1 className="text-4xl leading-tight md:text-6xl">{t.title}</h1>
       <ol className="mt-10 border-t border-border">
         {t.lessons.filter((l) => l.status === "published").map((l, i) => (
           <li key={l.id} className="border-b border-border">

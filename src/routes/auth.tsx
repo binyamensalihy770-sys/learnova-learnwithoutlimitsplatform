@@ -4,6 +4,7 @@ import { z } from "zod";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { lovable } from "@/integrations/lovable";
+import { dashboardPathForRole } from "@/lib/greeting";
 
 export const Route = createFileRoute("/auth")({
   validateSearch: z.object({ mode: z.string().optional() }),
@@ -51,8 +52,13 @@ function AuthPage() {
       } else {
         const { error } = await supabase.auth.signInWithPassword({ email, password });
         if (error) throw error;
-        navigate({ to: "/welcome" });
-      }
+        // Send each user to the dashboard that matches their role, falling back
+        // to /welcome when roles can't be read yet (fresh account, slow RLS).
+        const { data: roleRows } = await supabase.auth.getUser().then(async ({ data: { user } }) =>
+          user ? await supabase.from("user_roles").select("role").eq("user_id", user.id) : { data: null },
+        );
+        const roleList = (roleRows ?? []).map((r) => r.role as string);
+        navigate({ to: roleList.length ? (dashboardPathForRole(roleList) as never) : "/welcome" });      }
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Something went wrong.");
     } finally {
@@ -77,7 +83,7 @@ function AuthPage() {
             {mode === "forgot" ? "If an account exists for that email, a reset link is on its way." : "Check your email to confirm your address, then sign in."}
           </p>
         ) : (
-          <form onSubmit={onSubmit} className="mt-6 space-y-4">
+          <form onSubmit={onSubmit} className="animate-fade-up mt-6 space-y-4">
             {mode === "register" && (
               <div className="grid grid-cols-2 gap-3">
                 <label className="text-xs font-semibold text-primary">Given name<input name="given_name" required className={input} /></label>
