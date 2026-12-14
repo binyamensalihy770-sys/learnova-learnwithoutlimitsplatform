@@ -4,6 +4,7 @@ import { isUuid, lessonQuery } from "@/lib/catalog";
 import { Crumbs } from "@/components/learnova/site-header";
 import { CompleteButton } from "@/components/learnova/complete-button";
 import { LessonFile } from "@/components/learnova/lesson-file";
+import { isTimetableResource } from "@/lib/timetable";
 
 export const Route = createFileRoute("/lesson/$lessonId")({
   loader: async ({ context, params }) => {
@@ -83,7 +84,7 @@ function LessonPage() {
           <div>
             <div className="eyebrow">Resources</div>
             <ul className="mt-3 space-y-3">
-              {l.learning_resources.map((r) => (
+              {l.learning_resources.filter((r) => !isTimetableResource(r.resource_type)).map((r) => (
                 <li key={r.id} className="rounded-xl border border-border bg-card p-4">
                   <span className="eyebrow text-accent">{r.resource_type}</span>
                   {r.storage_key ? <LessonFile path={r.storage_key} title={r.title} type={r.resource_type} /> : r.external_url ? (

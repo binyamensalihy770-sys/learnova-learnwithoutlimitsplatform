@@ -49,6 +49,14 @@ function Dashboard() {
     <div className="wrap py-14">
       <span className="rounded-full bg-accent px-3 py-1 text-xs font-semibold text-primary-foreground">{badge}</span>
       <h1 className="mt-3 text-6xl">Welcome back{name ? `, ${name}` : ""}.</h1>
+      <div className="mt-6 flex flex-wrap gap-3">
+        <Link to="/timetables" className="rounded-lg border border-primary px-4 py-3 text-xs font-semibold text-primary hover:bg-secondary">
+          My timetable ↗
+        </Link>
+        <Link to="/progress" className="rounded-lg border border-primary px-4 py-3 text-xs font-semibold text-primary hover:bg-secondary">
+          My performance ↗
+        </Link>
+      </div>
       {staff && (
         <section className="mt-10 rounded-xl border border-border bg-card p-6">
           <h2 className="text-3xl">Staff desk</h2>
@@ -56,6 +64,8 @@ function Dashboard() {
             <Link to="/manage" className="rounded-lg bg-primary px-4 py-3 text-xs font-semibold text-primary-foreground">Review homework ↗</Link>
             {canManageCurriculum(roles) && <Link to="/manage/lessons" className="rounded-lg bg-primary px-4 py-3 text-xs font-semibold text-primary-foreground">Edit lessons & uploads ↗</Link>}
             {canManageCurriculum(roles) && <Link to="/manage/quizzes" className="rounded-lg bg-primary px-4 py-3 text-xs font-semibold text-primary-foreground">Manage quizzes ↗</Link>}
+            {canManageCurriculum(roles) && <Link to="/manage/timetables" className="rounded-lg bg-primary px-4 py-3 text-xs font-semibold text-primary-foreground">Timetable uploader ↗</Link>}
+            <Link to="/manage/performance" className="rounded-lg bg-primary px-4 py-3 text-xs font-semibold text-primary-foreground">Class performance ↗</Link>
           </div>
         </section>
       )}

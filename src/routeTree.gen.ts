@@ -17,6 +17,8 @@ import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as VerifyRouteImport } from './routes/verify'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
 import { Route as AuthenticatedHomeworkRouteImport } from './routes/_authenticated/homework'
+import { Route as AuthenticatedProgressRouteImport } from './routes/_authenticated/progress'
+import { Route as AuthenticatedTimetablesRouteImport } from './routes/_authenticated/timetables'
 import { Route as AuthenticatedWelcomeRouteImport } from './routes/_authenticated/welcome'
 import { Route as ClassroomSubjectRouteImport } from './routes/classroom.$subject'
 import { Route as CourseSlugRouteImport } from './routes/course.$slug'
@@ -25,7 +27,9 @@ import { Route as TopicTopicIdRouteImport } from './routes/topic.$topicId'
 import { Route as UnitUnitIdRouteImport } from './routes/unit.$unitId'
 import { Route as AuthenticatedManageIndexRouteImport } from './routes/_authenticated/manage.index'
 import { Route as AuthenticatedManageLessonsRouteImport } from './routes/_authenticated/manage.lessons'
+import { Route as AuthenticatedManagePerformanceRouteImport } from './routes/_authenticated/manage.performance'
 import { Route as AuthenticatedManageQuizzesRouteImport } from './routes/_authenticated/manage.quizzes'
+import { Route as AuthenticatedManageTimetablesRouteImport } from './routes/_authenticated/manage.timetables'
 import { Route as AuthenticatedQuizQuizIdRouteImport } from './routes/_authenticated/quiz.$quizId'
 
 const IndexRoute = IndexRouteImport.update({
@@ -65,6 +69,16 @@ const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
 const AuthenticatedHomeworkRoute = AuthenticatedHomeworkRouteImport.update({
   id: '/homework',
   path: '/homework',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedProgressRoute = AuthenticatedProgressRouteImport.update({
+  id: '/progress',
+  path: '/progress',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedTimetablesRoute = AuthenticatedTimetablesRouteImport.update({
+  id: '/timetables',
+  path: '/timetables',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const AuthenticatedWelcomeRoute = AuthenticatedWelcomeRouteImport.update({
@@ -109,10 +123,22 @@ const AuthenticatedManageLessonsRoute =
     path: '/manage/lessons',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedManagePerformanceRoute =
+  AuthenticatedManagePerformanceRouteImport.update({
+    id: '/manage/performance',
+    path: '/manage/performance',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedManageQuizzesRoute =
   AuthenticatedManageQuizzesRouteImport.update({
     id: '/manage/quizzes',
     path: '/manage/quizzes',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedManageTimetablesRoute =
+  AuthenticatedManageTimetablesRouteImport.update({
+    id: '/manage/timetables',
+    path: '/manage/timetables',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
 const AuthenticatedQuizQuizIdRoute = AuthenticatedQuizQuizIdRouteImport.update({
@@ -129,6 +155,8 @@ export interface FileRoutesByFullPath {
   '/verify': typeof VerifyRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/homework': typeof AuthenticatedHomeworkRoute
+  '/progress': typeof AuthenticatedProgressRoute
+  '/timetables': typeof AuthenticatedTimetablesRoute
   '/welcome': typeof AuthenticatedWelcomeRoute
   '/classroom/$subject': typeof ClassroomSubjectRoute
   '/course/$slug': typeof CourseSlugRoute
@@ -136,7 +164,9 @@ export interface FileRoutesByFullPath {
   '/topic/$topicId': typeof TopicTopicIdRoute
   '/unit/$unitId': typeof UnitUnitIdRoute
   '/manage/lessons': typeof AuthenticatedManageLessonsRoute
+  '/manage/performance': typeof AuthenticatedManagePerformanceRoute
   '/manage/quizzes': typeof AuthenticatedManageQuizzesRoute
+  '/manage/timetables': typeof AuthenticatedManageTimetablesRoute
   '/quiz/$quizId': typeof AuthenticatedQuizQuizIdRoute
   '/manage/': typeof AuthenticatedManageIndexRoute
 }
@@ -148,6 +178,8 @@ export interface FileRoutesByTo {
   '/verify': typeof VerifyRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/homework': typeof AuthenticatedHomeworkRoute
+  '/progress': typeof AuthenticatedProgressRoute
+  '/timetables': typeof AuthenticatedTimetablesRoute
   '/welcome': typeof AuthenticatedWelcomeRoute
   '/classroom/$subject': typeof ClassroomSubjectRoute
   '/course/$slug': typeof CourseSlugRoute
@@ -155,7 +187,9 @@ export interface FileRoutesByTo {
   '/topic/$topicId': typeof TopicTopicIdRoute
   '/unit/$unitId': typeof UnitUnitIdRoute
   '/manage/lessons': typeof AuthenticatedManageLessonsRoute
+  '/manage/performance': typeof AuthenticatedManagePerformanceRoute
   '/manage/quizzes': typeof AuthenticatedManageQuizzesRoute
+  '/manage/timetables': typeof AuthenticatedManageTimetablesRoute
   '/quiz/$quizId': typeof AuthenticatedQuizQuizIdRoute
   '/manage': typeof AuthenticatedManageIndexRoute
 }
@@ -169,6 +203,8 @@ export interface FileRoutesById {
   '/verify': typeof VerifyRoute
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
   '/_authenticated/homework': typeof AuthenticatedHomeworkRoute
+  '/_authenticated/progress': typeof AuthenticatedProgressRoute
+  '/_authenticated/timetables': typeof AuthenticatedTimetablesRoute
   '/_authenticated/welcome': typeof AuthenticatedWelcomeRoute
   '/classroom/$subject': typeof ClassroomSubjectRoute
   '/course/$slug': typeof CourseSlugRoute
@@ -176,7 +212,9 @@ export interface FileRoutesById {
   '/topic/$topicId': typeof TopicTopicIdRoute
   '/unit/$unitId': typeof UnitUnitIdRoute
   '/_authenticated/manage/lessons': typeof AuthenticatedManageLessonsRoute
+  '/_authenticated/manage/performance': typeof AuthenticatedManagePerformanceRoute
   '/_authenticated/manage/quizzes': typeof AuthenticatedManageQuizzesRoute
+  '/_authenticated/manage/timetables': typeof AuthenticatedManageTimetablesRoute
   '/_authenticated/quiz/$quizId': typeof AuthenticatedQuizQuizIdRoute
   '/_authenticated/manage/': typeof AuthenticatedManageIndexRoute
 }
@@ -190,6 +228,8 @@ export interface FileRouteTypes {
     | '/verify'
     | '/dashboard'
     | '/homework'
+    | '/progress'
+    | '/timetables'
     | '/welcome'
     | '/classroom/$subject'
     | '/course/$slug'
@@ -197,7 +237,9 @@ export interface FileRouteTypes {
     | '/topic/$topicId'
     | '/unit/$unitId'
     | '/manage/lessons'
+    | '/manage/performance'
     | '/manage/quizzes'
+    | '/manage/timetables'
     | '/quiz/$quizId'
     | '/manage/'
   fileRoutesByTo: FileRoutesByTo
@@ -209,6 +251,8 @@ export interface FileRouteTypes {
     | '/verify'
     | '/dashboard'
     | '/homework'
+    | '/progress'
+    | '/timetables'
     | '/welcome'
     | '/classroom/$subject'
     | '/course/$slug'
@@ -216,7 +260,9 @@ export interface FileRouteTypes {
     | '/topic/$topicId'
     | '/unit/$unitId'
     | '/manage/lessons'
+    | '/manage/performance'
     | '/manage/quizzes'
+    | '/manage/timetables'
     | '/quiz/$quizId'
     | '/manage'
   id:
@@ -229,6 +275,8 @@ export interface FileRouteTypes {
     | '/verify'
     | '/_authenticated/dashboard'
     | '/_authenticated/homework'
+    | '/_authenticated/progress'
+    | '/_authenticated/timetables'
     | '/_authenticated/welcome'
     | '/classroom/$subject'
     | '/course/$slug'
@@ -236,7 +284,9 @@ export interface FileRouteTypes {
     | '/topic/$topicId'
     | '/unit/$unitId'
     | '/_authenticated/manage/lessons'
+    | '/_authenticated/manage/performance'
     | '/_authenticated/manage/quizzes'
+    | '/_authenticated/manage/timetables'
     | '/_authenticated/quiz/$quizId'
     | '/_authenticated/manage/'
   fileRoutesById: FileRoutesById
@@ -313,6 +363,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedHomeworkRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/progress': {
+      id: '/_authenticated/progress'
+      path: '/progress'
+      fullPath: '/progress'
+      preLoaderRoute: typeof AuthenticatedProgressRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/timetables': {
+      id: '/_authenticated/timetables'
+      path: '/timetables'
+      fullPath: '/timetables'
+      preLoaderRoute: typeof AuthenticatedTimetablesRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/welcome': {
       id: '/_authenticated/welcome'
       path: '/welcome'
@@ -369,11 +433,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedManageLessonsRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/manage/performance': {
+      id: '/_authenticated/manage/performance'
+      path: '/manage/performance'
+      fullPath: '/manage/performance'
+      preLoaderRoute: typeof AuthenticatedManagePerformanceRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/manage/quizzes': {
       id: '/_authenticated/manage/quizzes'
       path: '/manage/quizzes'
       fullPath: '/manage/quizzes'
       preLoaderRoute: typeof AuthenticatedManageQuizzesRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/manage/timetables': {
+      id: '/_authenticated/manage/timetables'
+      path: '/manage/timetables'
+      fullPath: '/manage/timetables'
+      preLoaderRoute: typeof AuthenticatedManageTimetablesRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/quiz/$quizId': {
@@ -389,9 +467,13 @@ declare module '@tanstack/react-router' {
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
   AuthenticatedHomeworkRoute: typeof AuthenticatedHomeworkRoute
+  AuthenticatedProgressRoute: typeof AuthenticatedProgressRoute
+  AuthenticatedTimetablesRoute: typeof AuthenticatedTimetablesRoute
   AuthenticatedWelcomeRoute: typeof AuthenticatedWelcomeRoute
   AuthenticatedManageLessonsRoute: typeof AuthenticatedManageLessonsRoute
+  AuthenticatedManagePerformanceRoute: typeof AuthenticatedManagePerformanceRoute
   AuthenticatedManageQuizzesRoute: typeof AuthenticatedManageQuizzesRoute
+  AuthenticatedManageTimetablesRoute: typeof AuthenticatedManageTimetablesRoute
   AuthenticatedQuizQuizIdRoute: typeof AuthenticatedQuizQuizIdRoute
   AuthenticatedManageIndexRoute: typeof AuthenticatedManageIndexRoute
 }
@@ -399,9 +481,13 @@ interface AuthenticatedRouteRouteChildren {
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
   AuthenticatedHomeworkRoute: AuthenticatedHomeworkRoute,
+  AuthenticatedProgressRoute: AuthenticatedProgressRoute,
+  AuthenticatedTimetablesRoute: AuthenticatedTimetablesRoute,
   AuthenticatedWelcomeRoute: AuthenticatedWelcomeRoute,
   AuthenticatedManageLessonsRoute: AuthenticatedManageLessonsRoute,
+  AuthenticatedManagePerformanceRoute: AuthenticatedManagePerformanceRoute,
   AuthenticatedManageQuizzesRoute: AuthenticatedManageQuizzesRoute,
+  AuthenticatedManageTimetablesRoute: AuthenticatedManageTimetablesRoute,
   AuthenticatedQuizQuizIdRoute: AuthenticatedQuizQuizIdRoute,
   AuthenticatedManageIndexRoute: AuthenticatedManageIndexRoute,
 }

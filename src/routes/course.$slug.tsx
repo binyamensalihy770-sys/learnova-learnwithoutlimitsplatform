@@ -1,8 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useSuspenseQuery } from "@tanstack/react-query";
+import { useQuery, useSuspenseQuery } from "@tanstack/react-query";
 import { courseQuery } from "@/lib/catalog";
 import { Crumbs } from "@/components/learnova/site-header";
 import { EnrollPanel } from "@/components/learnova/enroll-panel";
+import { TimetableGrid } from "@/components/learnova/timetable-grid";
+import { fetchTimetableRows, parseTimetable } from "@/lib/timetable";
 
 export const Route = createFileRoute("/course/$slug")({
   loader: async ({ context, params }) => {
@@ -30,6 +32,12 @@ function CoursePage() {
   const { slug } = Route.useParams();
   const { data: c } = useSuspenseQuery(courseQuery(slug));
   const lessonIds = c.units.flatMap((u) => u.topics.flatMap((t) => t.lessons.filter((l) => l.status === "published").map((l) => l.id)));
+  const timetable = useQuery({
+    queryKey: ["course-timetable", c.id],
+    enabled: lessonIds.length > 0,
+    queryFn: async () => (await fetchTimetableRows(lessonIds))[0] ?? null,
+  });
+  const timetableSlots = parseTimetable(timetable.data?.description ?? null);
   return (
     <div className="wrap pb-10">
       <Crumbs items={[{ label: "Catalog", to: "/catalog" }, { label: c.subjects?.display_name ?? "", to: "/classroom/$subject", params: { subject: c.subjects?.code ?? "" } }, { label: c.title }]} />
@@ -38,6 +46,14 @@ function CoursePage() {
           <span className="eyebrow">{c.code} · {c.grade_levels?.display_name}</span>
           <h1 className="mt-3 text-6xl leading-none">{c.title}</h1>
           <p className="mt-5 max-w-xl text-muted-foreground">{c.description}</p>
+          {timetableSlots.length > 0 && (
+            <section aria-labelledby="weekly-timetable" className="mt-10">
+              <h2 id="weekly-timetable" className="text-3xl">Weekly timetable</h2>
+              <div className="mt-4">
+                <TimetableGrid slots={timetableSlots} label={`${c.title} weekly timetable`} />
+              </div>
+            </section>
+          )}
           <ol className="mt-12 space-y-8">
             {c.units.map((u, i) => (
               <li key={u.id} className="border-t border-border pt-6">
