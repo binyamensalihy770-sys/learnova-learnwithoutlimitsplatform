@@ -6,6 +6,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { StaffGate } from "@/components/learnova/staff-gate";
 import type { Section } from "@/lib/catalog";
 import { LessonUpload } from "@/components/learnova/lesson-upload";
+import { isTimetableResource } from "@/lib/timetable";
 
 export const Route = createFileRoute("/_authenticated/manage/lessons")({
   head: () => ({
@@ -118,7 +119,7 @@ function Editor() {
                           <div>
                             <div className="eyebrow">Resources</div>
                             <ul className="mt-2 space-y-1 text-sm">
-                              {[...l.learning_resources].sort((a, b) => a.position - b.position).map((r) => (
+                              {[...l.learning_resources].filter((r) => !isTimetableResource(r.resource_type)).sort((a, b) => a.position - b.position).map((r) => (
                                 <li key={r.id} className="flex justify-between gap-2"><span>{r.resource_type}: {r.title}</span>
                                   <button className="text-xs text-destructive" onClick={() => run.mutate(() => supabase.from("learning_resources").delete().eq("id", r.id))}>Remove</button></li>
                               ))}

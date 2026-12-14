@@ -34,6 +34,10 @@ function Welcome() {
         {staff && <Link to="/manage" className={card}><h2 className="text-3xl">Staff desk ↗</h2><p className="mt-2 text-sm text-muted-foreground">Review and grade homework.</p></Link>}
         {canManageCurriculum(roles) && <Link to="/manage/lessons" className={card}><h2 className="text-3xl">Lessons & uploads ↗</h2><p className="mt-2 text-sm text-muted-foreground">Edit lessons, add PDFs and videos.</p></Link>}
         {canManageCurriculum(roles) && <Link to="/manage/quizzes" className={card}><h2 className="text-3xl">Quizzes ↗</h2><p className="mt-2 text-sm text-muted-foreground">Create and import quizzes.</p></Link>}
+        <Link to="/timetables" className={card}><h2 className="text-3xl">My timetable ↗</h2><p className="mt-2 text-sm text-muted-foreground">Weekly sessions and official timetables.</p></Link>
+        <Link to="/progress" className={card}><h2 className="text-3xl">My performance ↗</h2><p className="mt-2 text-sm text-muted-foreground">Progress, quiz scores and homework grades.</p></Link>
+        {canManageCurriculum(roles) && <Link to="/manage/timetables" className={card}><h2 className="text-3xl">Timetable uploader ↗</h2><p className="mt-2 text-sm text-muted-foreground">Publish sessions and PDFs for every course.</p></Link>}
+        {staff && <Link to="/manage/performance" className={card}><h2 className="text-3xl">Class performance ↗</h2><p className="mt-2 text-sm text-muted-foreground">See how every student is progressing.</p></Link>}
         {!staff && <Link to="/homework" className={card}><h2 className="text-3xl">Homework ↗</h2><p className="mt-2 text-sm text-muted-foreground">Submit and track your work.</p></Link>}
         <Link to="/catalog" className={card}><h2 className="text-3xl">Course catalog ↗</h2><p className="mt-2 text-sm text-muted-foreground">Biology, Chemistry, Mathematics and Physics.</p></Link>
       </div>
