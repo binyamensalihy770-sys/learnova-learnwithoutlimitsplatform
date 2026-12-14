@@ -222,7 +222,7 @@ export function SiteHeader() {
   const name = profile?.fullName || user?.email?.split("@")[0] || "";
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-background/85 backdrop-blur-md supports-[backdrop-filter]:bg-background/70">
+    <header className="sticky top-0 z-40 border-b border-border bg-background/40 shadow-[inset_0_-1px_0_oklch(1_0_0/0.06)] backdrop-blur-xl backdrop-saturate-150">
       <div className="wrap flex h-16 items-center justify-between gap-4 md:h-[4.5rem]">
         <Link to={user ? "/dashboard" : "/"} aria-label="Learnova home" className="rounded-xl">
           <BrandMark />
@@ -281,7 +281,7 @@ export function SiteHeader() {
         <div
           id="site-menu"
           hidden={!open}
-          className="border-t border-border bg-background md:hidden"
+          className="border-t border-border bg-background/80 backdrop-blur-xl md:hidden"
         >
           <nav aria-label="Mobile navigation" className="wrap flex flex-col gap-1 py-3">
             <Link
@@ -318,9 +318,9 @@ export function MobileTabBar() {
       <div aria-hidden="true" className="pb-tabbar md:hidden" />
       <nav
         aria-label="App navigation"
-        className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-card/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md md:hidden"
+        className="glass fixed inset-x-3 bottom-[calc(0.75rem+env(safe-area-inset-bottom))] z-40 mx-auto max-w-md !rounded-[1.75rem] md:hidden"
       >
-        <ul className="mx-auto grid max-w-lg grid-cols-5 px-2 pt-2 pb-2">
+        <ul className="grid grid-cols-5 gap-1 p-1.5">
           {tabs.map((item) => {
             const Icon = item.icon;
             return (
@@ -328,13 +328,15 @@ export function MobileTabBar() {
                 <Link
                   to={item.to}
                   activeOptions={{ exact: item.to === "/dashboard" }}
-                  className="group flex flex-col items-center gap-1 rounded-xl py-1.5 text-[11px] font-semibold"
+                  className="group flex min-h-14 flex-col items-center justify-center gap-0.5 rounded-[1.25rem] py-1.5 text-[11px] font-semibold"
                   inactiveProps={{ className: "text-muted-foreground" }}
-                  activeProps={{ className: "text-primary", "aria-current": "page" }}
+                  activeProps={{
+                    className:
+                      "bg-white/15 text-foreground shadow-[inset_1px_1px_0_oklch(1_0_0/0.4),0_6px_16px_-8px_oklch(0.6_0.2_265/0.8)]",
+                    "aria-current": "page",
+                  }}
                 >
-                  <span className="grid h-8 w-14 place-items-center rounded-full transition-colors group-aria-[current=page]:bg-secondary">
-                    <Icon className="h-5 w-5" aria-hidden="true" />
-                  </span>
+                  <Icon className="h-5 w-5" aria-hidden="true" />
                   {item.short}
                 </Link>
               </li>
