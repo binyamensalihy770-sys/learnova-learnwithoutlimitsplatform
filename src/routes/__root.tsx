@@ -84,7 +84,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
-      { name: "theme-color", content: "#f5f7fc" },
+      { name: "theme-color", content: "#0d1230" },
       { title: "Learnova — Learn without limits" },
       {
         name: "description",
@@ -147,6 +147,29 @@ function RootComponent() {
     });
     return () => data.subscription.unsubscribe();
   }, [router, queryClient]);
+
+  // Glass surfaces catch light where the pointer is: expose its position as --mx/--my.
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce), (hover: none)").matches) return;
+    let frame = 0;
+    const onMove = (event: PointerEvent) => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const target = (event.target as Element | null)?.closest<HTMLElement>(
+          ".bg-card, .bg-ink, .glass, .surface",
+        );
+        if (!target) return;
+        const rect = target.getBoundingClientRect();
+        target.style.setProperty("--mx", `${event.clientX - rect.left}px`);
+        target.style.setProperty("--my", `${event.clientY - rect.top}px`);
+      });
+    };
+    document.addEventListener("pointermove", onMove, { passive: true });
+    return () => {
+      cancelAnimationFrame(frame);
+      document.removeEventListener("pointermove", onMove);
+    };
+  }, []);
 
   return (
     <QueryClientProvider client={queryClient}>

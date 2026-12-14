@@ -12,6 +12,23 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
+ * Learnova design system: "Liquid Glass".
+ *
+ * A midnight environment lit by ambient color (deep blue, violet, cyan, a warm ember).
+ * Surfaces are clear, layered glass: a thin specular rim, a pointer-following highlight,
+ * and a soft refracted tint. Everything inherits from the tokens below so components stay
+ * consistent. Type: Bricolage Grotesque (display) and Figtree (body).
+ */
+
+@theme inline below.
+ */
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
  * Learnova design system.
  *
  * Identity: "the annotated notebook". Cool paper-white surfaces, cobalt ink as the
@@ -75,91 +92,61 @@
   --color-sidebar-ring: var(--sidebar-ring);
 
   --animate-rise: rise 520ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --shadow-glass: 0 1px 0 oklch(1 0 0 / 0.08), 0 18px 40px -18px oklch(0.05 0.05 270 / 0.7);
   --animate-fill: fill-bar 900ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 
-:root {
-  --radius: 0.875rem;
-  --background: oklch(0.975 0.006 255);
-  --foreground: oklch(0.24 0.035 265);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.24 0.035 265);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.24 0.035 265);
-  --primary: oklch(0.48 0.2 264);
-  --primary-foreground: oklch(0.99 0.004 255);
-  --secondary: oklch(0.945 0.014 260);
-  --secondary-foreground: oklch(0.32 0.12 264);
-  --muted: oklch(0.95 0.008 255);
-  --muted-foreground: oklch(0.5 0.03 262);
-  --accent: oklch(0.6 0.18 30);
-  --accent-foreground: oklch(0.99 0.004 255);
-  --highlight: oklch(0.89 0.15 95);
-  --highlight-foreground: oklch(0.3 0.06 80);
-  --success: oklch(0.62 0.13 160);
-  --success-foreground: oklch(0.99 0.004 255);
-  --ink: oklch(0.22 0.05 266);
-  --ink-foreground: oklch(0.97 0.008 255);
-  --destructive: oklch(0.577 0.215 27);
-  --destructive-foreground: oklch(0.99 0.004 255);
-  --border: oklch(0.91 0.012 260);
-  --input: oklch(0.89 0.014 260);
-  --ring: oklch(0.55 0.2 264);
-  --chart-1: oklch(0.66 0.14 160);
-  --chart-2: oklch(0.66 0.17 32);
-  --chart-3: oklch(0.55 0.19 264);
-  --chart-4: oklch(0.8 0.15 85);
-  --chart-5: oklch(0.62 0.16 305);
-  --sidebar: oklch(1 0 0);
-  --sidebar-foreground: oklch(0.24 0.035 265);
-  --sidebar-primary: oklch(0.48 0.2 264);
-  --sidebar-primary-foreground: oklch(0.99 0.004 255);
-  --sidebar-accent: oklch(0.945 0.014 260);
-  --sidebar-accent-foreground: oklch(0.32 0.12 264);
-  --sidebar-border: oklch(0.91 0.012 260);
-  --sidebar-ring: oklch(0.55 0.2 264);
-}
 
-.dark {
+:root {
   color-scheme: dark;
-  --background: oklch(0.17 0.03 266);
-  --foreground: oklch(0.95 0.01 255);
-  --card: oklch(0.215 0.035 266);
-  --card-foreground: oklch(0.95 0.01 255);
-  --popover: oklch(0.215 0.035 266);
-  --popover-foreground: oklch(0.95 0.01 255);
-  --primary: oklch(0.7 0.16 264);
-  --primary-foreground: oklch(0.17 0.03 266);
-  --secondary: oklch(0.27 0.04 266);
-  --secondary-foreground: oklch(0.92 0.02 260);
-  --muted: oklch(0.25 0.035 266);
-  --muted-foreground: oklch(0.72 0.03 260);
-  --accent: oklch(0.72 0.15 32);
-  --accent-foreground: oklch(0.17 0.03 266);
-  --highlight: oklch(0.82 0.14 92);
-  --highlight-foreground: oklch(0.22 0.05 80);
-  --success: oklch(0.72 0.13 160);
-  --success-foreground: oklch(0.17 0.03 266);
-  --ink: oklch(0.12 0.03 266);
-  --ink-foreground: oklch(0.95 0.01 255);
-  --destructive: oklch(0.68 0.19 24);
-  --destructive-foreground: oklch(0.99 0.004 255);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.7 0.16 264);
-  --chart-1: oklch(0.72 0.14 160);
-  --chart-2: oklch(0.72 0.16 32);
-  --chart-3: oklch(0.68 0.16 264);
-  --chart-4: oklch(0.82 0.14 85);
-  --chart-5: oklch(0.7 0.15 305);
-  --sidebar: oklch(0.215 0.035 266);
-  --sidebar-foreground: oklch(0.95 0.01 255);
-  --sidebar-primary: oklch(0.7 0.16 264);
-  --sidebar-primary-foreground: oklch(0.17 0.03 266);
-  --sidebar-accent: oklch(0.27 0.04 266);
-  --sidebar-accent-foreground: oklch(0.92 0.02 260);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.7 0.16 264);
+  --radius: 1rem;
+  --background: oklch(0.15 0.045 268);
+  --foreground: oklch(0.97 0.01 260);
+  --card: oklch(1 0 0 / 7%);
+  --card-foreground: oklch(0.97 0.01 260);
+  --popover: oklch(0.22 0.05 270);
+  --popover-foreground: oklch(0.97 0.01 260);
+  --primary: oklch(0.76 0.13 262);
+  --primary-foreground: oklch(0.16 0.05 268);
+  --secondary: oklch(1 0 0 / 9%);
+  --secondary-foreground: oklch(0.93 0.03 262);
+  --muted: oklch(1 0 0 / 7%);
+  --muted-foreground: oklch(0.78 0.03 262);
+  --accent: oklch(0.78 0.12 55);
+  --accent-foreground: oklch(0.2 0.05 50);
+  --highlight: oklch(0.86 0.12 85);
+  --highlight-foreground: oklch(0.25 0.05 80);
+  --success: oklch(0.78 0.13 165);
+  --success-foreground: oklch(0.18 0.04 165);
+  --ink: oklch(0.55 0.15 280 / 22%);
+  --ink-foreground: oklch(0.98 0.008 260);
+  --destructive: oklch(0.7 0.19 22);
+  --destructive-foreground: oklch(0.15 0.04 22);
+  --border: oklch(1 0 0 / 14%);
+  --input: oklch(1 0 0 / 18%);
+  --ring: oklch(0.8 0.12 250);
+  --chart-1: oklch(0.78 0.13 165);
+  --chart-2: oklch(0.76 0.14 40);
+  --chart-3: oklch(0.76 0.13 262);
+  --chart-4: oklch(0.86 0.12 85);
+  --chart-5: oklch(0.74 0.14 305);
+  --sidebar: oklch(0.22 0.05 270);
+  --sidebar-foreground: oklch(0.97 0.01 260);
+  --sidebar-primary: oklch(0.76 0.13 262);
+  --sidebar-primary-foreground: oklch(0.16 0.05 268);
+  --sidebar-accent: oklch(1 0 0 / 9%);
+  --sidebar-accent-foreground: oklch(0.93 0.03 262);
+  --sidebar-border: oklch(1 0 0 / 14%);
+  --sidebar-ring: oklch(0.8 0.12 250);
+
+  /* Liquid Glass material tokens */
+  --glass-tint: oklch(1 0 0 / 0.075);
+  --glass-tint-strong: oklch(1 0 0 / 0.13);
+  --glass-rim: oklch(1 0 0 / 0.38);
+  --glass-rim-soft: oklch(1 0 0 / 0.07);
+  --glass-reflection: oklch(1 0 0 / 0.16);
+  --glass-blur: 16px;
+  --glass-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
 @keyframes rise {
@@ -189,13 +176,23 @@
 
   html {
     -webkit-tap-highlight-color: transparent;
+    background-color: var(--background);
   }
 
+  /* Ambient light the glass refracts: fixed so surfaces drift across it as you scroll. */
   body {
+    min-height: 100dvh;
     background-color: var(--color-background);
+    background-image:
+      radial-gradient(60rem 38rem at 8% -8%, oklch(0.5 0.2 268 / 0.55), transparent 62%),
+      radial-gradient(48rem 34rem at 100% 4%, oklch(0.52 0.19 305 / 0.42), transparent 60%),
+      radial-gradient(52rem 38rem at 90% 100%, oklch(0.6 0.12 215 / 0.34), transparent 60%),
+      radial-gradient(34rem 26rem at 0% 96%, oklch(0.62 0.13 45 / 0.16), transparent 60%);
+    background-attachment: fixed;
     color: var(--color-foreground);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
   }
   h1,
   h2,
@@ -210,17 +207,26 @@
   h2 em {
     font-style: normal;
     background-image: linear-gradient(
-      to top,
-      color-mix(in oklab, var(--color-highlight) 75%, transparent) 0.32em,
-      transparent 0.32em
+      100deg,
+      oklch(0.85 0.12 215),
+      oklch(0.8 0.13 290) 55%,
+      oklch(0.86 0.1 60)
     );
-    padding-inline: 0.06em;
-    border-radius: 0.1em;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  ::selection {
+    background: oklch(0.7 0.15 265 / 0.45);
+  }
+  option {
+    background: oklch(0.22 0.05 270);
+    color: var(--color-foreground);
   }
 }
 
 @utility wrap {
-  width: min(1240px, calc(100% - 2.5rem));
+  width: min(1240px, calc(100% - 2rem));
   margin-inline: auto;
 }
 @utility eyebrow {
@@ -230,40 +236,113 @@
   text-transform: uppercase;
   color: var(--color-muted-foreground);
 }
-/* Soft elevated surface used for every card and panel. */
-@utility surface {
-  background-color: var(--color-card);
-  border: 1px solid var(--color-border);
-  border-radius: calc(var(--radius) + 6px);
-  box-shadow:
-    0 1px 2px color-mix(in oklab, var(--color-ink) 5%, transparent),
-    0 8px 24px -16px color-mix(in oklab, var(--color-ink) 18%, transparent);
-}
-/* Interactive card lift. */
-@utility lift {
-  transition:
-    transform 200ms cubic-bezier(0.2, 0.7, 0.2, 1),
-    box-shadow 200ms,
-    border-color 200ms;
-  &:hover {
-    transform: translateY(-2px);
-    border-color: color-mix(in oklab, var(--color-primary) 35%, var(--color-border));
-    box-shadow:
-      0 1px 2px color-mix(in oklab, var(--color-ink) 6%, transparent),
-      0 18px 36px -18px color-mix(in oklab, var(--color-primary) 40%, transparent);
-  }
-}
-/* Faint dotted notebook grid used behind hero panels. */
 @utility paper-grid {
-  background-image: radial-gradient(
-    color-mix(in oklab, var(--color-primary) 18%, transparent) 1px,
-    transparent 1px
-  );
+  background-image: radial-gradient(oklch(1 0 0 / 0.16) 1px, transparent 1px);
   background-size: 18px 18px;
 }
-/* Space reserved under content for the mobile bottom tab bar. */
 @utility pb-tabbar {
-  padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
+  padding-bottom: calc(6.5rem + env(safe-area-inset-bottom));
+}
+
+/*
+ * Liquid Glass material.
+ * Layers, top to bottom: pointer-following specular bloom, a diagonal sheen that fades to
+ * clear, then the translucent tint. The rim is built from inset shadows (bright top-left
+ * edge, faint bottom-right edge) so the panel reads as a thick, clear pane rather than a
+ * blurred card. Blur stays low and saturation high so colors behind remain visible.
+ */
+@utility glass {
+  background-color: var(--glass-tint);
+  background-image:
+    radial-gradient(
+      22rem circle at var(--mx, 12%) var(--my, 0%),
+      var(--glass-reflection),
+      transparent 55%
+    ),
+    linear-gradient(135deg, oklch(1 0 0 / 0.1), oklch(1 0 0 / 0) 42%, oklch(1 0 0 / 0.03));
+  border: 1px solid var(--glass-rim-soft);
+  border-radius: calc(var(--radius) + 6px);
+  box-shadow:
+    inset 1px 1px 0 var(--glass-rim),
+    inset -1px -1px 0 oklch(1 0 0 / 0.1),
+    inset 0 0 18px oklch(1 0 0 / 0.04),
+    var(--shadow-glass);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.7) brightness(1.05);
+  backdrop-filter: blur(var(--glass-blur)) saturate(1.7) brightness(1.05);
+}
+@utility surface {
+  background-color: var(--glass-tint);
+  background-image:
+    radial-gradient(
+      22rem circle at var(--mx, 12%) var(--my, 0%),
+      var(--glass-reflection),
+      transparent 55%
+    ),
+    linear-gradient(135deg, oklch(1 0 0 / 0.1), oklch(1 0 0 / 0) 42%, oklch(1 0 0 / 0.03));
+  border: 1px solid var(--glass-rim-soft);
+  border-radius: calc(var(--radius) + 6px);
+  box-shadow:
+    inset 1px 1px 0 var(--glass-rim),
+    inset -1px -1px 0 oklch(1 0 0 / 0.1),
+    var(--shadow-glass);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.7) brightness(1.05);
+  backdrop-filter: blur(var(--glass-blur)) saturate(1.7) brightness(1.05);
+}
+@utility lift {
+  transition:
+    transform 240ms var(--glass-ease),
+    box-shadow 240ms,
+    background-color 240ms;
+  &:hover {
+    transform: translateY(-3px);
+    background-color: var(--glass-tint-strong);
+  }
+}
+
+/* Every existing card, tile and panel adopts the material through the card token. */
+@layer components {
+  .bg-card,
+  .bg-ink {
+    background-image:
+      radial-gradient(
+        22rem circle at var(--mx, 12%) var(--my, 0%),
+        var(--glass-reflection),
+        transparent 55%
+      ),
+      linear-gradient(135deg, oklch(1 0 0 / 0.1), oklch(1 0 0 / 0) 42%, oklch(1 0 0 / 0.03));
+    box-shadow:
+      inset 1px 1px 0 var(--glass-rim),
+      inset -1px -1px 0 oklch(1 0 0 / 0.08),
+      var(--shadow-glass);
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.7) brightness(1.05);
+    backdrop-filter: blur(var(--glass-blur)) saturate(1.7) brightness(1.05);
+  }
+  .bg-ink {
+    background-image:
+      radial-gradient(
+        28rem circle at var(--mx, 85%) var(--my, 0%),
+        oklch(0.8 0.12 300 / 0.35),
+        transparent 60%
+      ),
+      linear-gradient(
+        135deg,
+        oklch(0.6 0.16 250 / 0.35),
+        oklch(0.5 0.17 300 / 0.2) 60%,
+        oklch(0.7 0.12 215 / 0.18)
+      );
+  }
+  a.bg-card:hover {
+    background-color: var(--glass-tint-strong);
+    transform: translateY(-2px);
+  }
+  /* Solid fill for browsers without backdrop-filter. */
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .bg-card,
+    .glass,
+    .surface {
+      background-color: oklch(0.24 0.05 270 / 0.92);
+    }
+  }
 }
 
 @layer base {
@@ -274,10 +353,10 @@
   select {
     transition:
       color 150ms,
-      background-color 150ms,
+      background-color 180ms,
       border-color 150ms,
-      box-shadow 150ms,
-      transform 150ms;
+      box-shadow 180ms,
+      transform 180ms var(--glass-ease);
   }
   button:not(:disabled):active,
   a:active {
@@ -291,6 +370,18 @@
   textarea,
   select {
     border-radius: var(--radius);
+    color: var(--color-foreground);
+  }
+  input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+  textarea,
+  select {
+    background-color: oklch(0.1 0.04 268 / 0.35);
+    border: 1px solid var(--color-input);
+    box-shadow: inset 0 1px 3px oklch(0 0 0 / 0.3);
+  }
+  input::placeholder,
+  textarea::placeholder {
+    color: oklch(0.78 0.03 262 / 0.7);
   }
   input:focus-visible,
   textarea:focus-visible,
@@ -300,13 +391,13 @@
     outline: 2px solid var(--color-ring);
     outline-offset: 2px;
   }
-  .rounded-xl.border:is(a):hover {
-    box-shadow: 0 14px 32px -16px color-mix(in oklab, var(--color-primary) 40%, transparent);
-    border-color: color-mix(in oklab, var(--color-primary) 35%, var(--color-border));
-    transform: translateY(-2px);
-  }
-  .rounded-xl.border {
-    border-radius: calc(var(--radius) + 4px);
+  /* Primary actions are lit from within, like a backlit glass key. */
+  button.bg-primary,
+  a.bg-primary {
+    background-image: linear-gradient(180deg, oklch(1 0 0 / 0.28), oklch(1 0 0 / 0) 55%);
+    box-shadow:
+      inset 0 1px 0 oklch(1 0 0 / 0.55),
+      0 8px 22px -8px oklch(0.6 0.2 265 / 0.7);
   }
 }
 
@@ -321,7 +412,7 @@
   }
   button:not(:disabled):active,
   a:active,
-  .rounded-xl.border:is(a):hover,
+  a.bg-card:hover,
   .lift:hover {
     transform: none;
   }

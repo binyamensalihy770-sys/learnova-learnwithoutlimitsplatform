@@ -1,12 +1,13 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useSession } from "@/lib/auth";
 import { z } from "zod";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { lovable } from "@/integrations/lovable";
 
 export const Route = createFileRoute("/auth")({
-  validateSearch: z.object({ mode: z.string().optional() }),
+  validateSearch: z.object({ mode: z.string().optional(), redirect: z.string().optional() }),
   head: () => ({
     meta: [
       { title: "Sign in — Learnova" },
@@ -25,6 +26,17 @@ function AuthPage() {
   const mode =
     search.mode === "register" ? "register" : search.mode === "forgot" ? "forgot" : "login";
   const navigate = useNavigate();
+  const { user, ready } = useSession();
+  // Only same-origin paths are honoured, so a crafted link cannot send users elsewhere.
+  const target =
+    search.redirect && search.redirect.startsWith("/") && !search.redirect.startsWith("//")
+      ? search.redirect
+      : "/dashboard";
+
+  // A signed-in visitor never needs the form: send them to where they were going.
+  useEffect(() => {
+    if (ready && user) navigate({ href: target, replace: true });
+  }, [ready, user, target, navigate]);
   const [busy, setBusy] = useState(false);
   const [sent, setSent] = useState(false);
 
@@ -40,7 +52,7 @@ function AuthPage() {
           email,
           password,
           options: {
-            emailRedirectTo: `${window.location.origin}/dashboard`,
+            emailRedirectTo: `${window.location.origin}${target}`,
             data: {
               given_name: String(f.get("given_name") ?? "").trim(),
               family_name: String(f.get("family_name") ?? "").trim(),
@@ -58,7 +70,7 @@ function AuthPage() {
       } else {
         const { error } = await supabase.auth.signInWithPassword({ email, password });
         if (error) throw error;
-        navigate({ to: "/dashboard" });
+        navigate({ href: target, replace: true });
       }
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Something went wrong.");
@@ -69,7 +81,7 @@ function AuthPage() {
 
   async function google() {
     const res = await lovable.auth.signInWithOAuth("google", {
-      redirect_uri: window.location.origin,
+      redirect_uri: `${window.location.origin}${target}`,
     });
     if (res.error) toast.error("Google sign-in didn't complete.");
   }
@@ -80,10 +92,10 @@ function AuthPage() {
       : mode === "forgot"
         ? "Reset your password"
         : "Welcome back";
-  const input = "mt-1 w-full rounded-xl border border-border bg-card px-4 py-3 text-sm";
+  const input = "mt-1 w-full rounded-xl px-4 py-3 text-base sm:text-sm";
   return (
-    <div className="wrap grid min-h-[70vh] place-items-center py-14">
-      <div className="w-full max-w-md rounded-xl border border-border bg-card p-8">
+    <div className="wrap grid min-h-[78dvh] place-items-center py-10">
+      <div className="glass w-full max-w-md animate-rise p-6 sm:p-8">
         <div className="eyebrow">Learnova</div>
         <h1 className="mt-3 text-4xl">{title}</h1>
         {sent ? (
