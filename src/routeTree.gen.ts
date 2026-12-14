@@ -17,6 +17,7 @@ import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as VerifyRouteImport } from './routes/verify'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
 import { Route as AuthenticatedHomeworkRouteImport } from './routes/_authenticated/homework'
+import { Route as AuthenticatedWelcomeRouteImport } from './routes/_authenticated/welcome'
 import { Route as ClassroomSubjectRouteImport } from './routes/classroom.$subject'
 import { Route as CourseSlugRouteImport } from './routes/course.$slug'
 import { Route as LessonLessonIdRouteImport } from './routes/lesson.$lessonId'
@@ -64,6 +65,11 @@ const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
 const AuthenticatedHomeworkRoute = AuthenticatedHomeworkRouteImport.update({
   id: '/homework',
   path: '/homework',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedWelcomeRoute = AuthenticatedWelcomeRouteImport.update({
+  id: '/welcome',
+  path: '/welcome',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const ClassroomSubjectRoute = ClassroomSubjectRouteImport.update({
@@ -123,6 +129,7 @@ export interface FileRoutesByFullPath {
   '/verify': typeof VerifyRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/homework': typeof AuthenticatedHomeworkRoute
+  '/welcome': typeof AuthenticatedWelcomeRoute
   '/classroom/$subject': typeof ClassroomSubjectRoute
   '/course/$slug': typeof CourseSlugRoute
   '/lesson/$lessonId': typeof LessonLessonIdRoute
@@ -141,6 +148,7 @@ export interface FileRoutesByTo {
   '/verify': typeof VerifyRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/homework': typeof AuthenticatedHomeworkRoute
+  '/welcome': typeof AuthenticatedWelcomeRoute
   '/classroom/$subject': typeof ClassroomSubjectRoute
   '/course/$slug': typeof CourseSlugRoute
   '/lesson/$lessonId': typeof LessonLessonIdRoute
@@ -161,6 +169,7 @@ export interface FileRoutesById {
   '/verify': typeof VerifyRoute
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
   '/_authenticated/homework': typeof AuthenticatedHomeworkRoute
+  '/_authenticated/welcome': typeof AuthenticatedWelcomeRoute
   '/classroom/$subject': typeof ClassroomSubjectRoute
   '/course/$slug': typeof CourseSlugRoute
   '/lesson/$lessonId': typeof LessonLessonIdRoute
@@ -181,6 +190,7 @@ export interface FileRouteTypes {
     | '/verify'
     | '/dashboard'
     | '/homework'
+    | '/welcome'
     | '/classroom/$subject'
     | '/course/$slug'
     | '/lesson/$lessonId'
@@ -199,6 +209,7 @@ export interface FileRouteTypes {
     | '/verify'
     | '/dashboard'
     | '/homework'
+    | '/welcome'
     | '/classroom/$subject'
     | '/course/$slug'
     | '/lesson/$lessonId'
@@ -218,6 +229,7 @@ export interface FileRouteTypes {
     | '/verify'
     | '/_authenticated/dashboard'
     | '/_authenticated/homework'
+    | '/_authenticated/welcome'
     | '/classroom/$subject'
     | '/course/$slug'
     | '/lesson/$lessonId'
@@ -301,6 +313,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedHomeworkRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/welcome': {
+      id: '/_authenticated/welcome'
+      path: '/welcome'
+      fullPath: '/welcome'
+      preLoaderRoute: typeof AuthenticatedWelcomeRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/classroom/$subject': {
       id: '/classroom/$subject'
       path: '/classroom/$subject'
@@ -370,6 +389,7 @@ declare module '@tanstack/react-router' {
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
   AuthenticatedHomeworkRoute: typeof AuthenticatedHomeworkRoute
+  AuthenticatedWelcomeRoute: typeof AuthenticatedWelcomeRoute
   AuthenticatedManageLessonsRoute: typeof AuthenticatedManageLessonsRoute
   AuthenticatedManageQuizzesRoute: typeof AuthenticatedManageQuizzesRoute
   AuthenticatedQuizQuizIdRoute: typeof AuthenticatedQuizQuizIdRoute
@@ -379,6 +399,7 @@ interface AuthenticatedRouteRouteChildren {
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
   AuthenticatedHomeworkRoute: AuthenticatedHomeworkRoute,
+  AuthenticatedWelcomeRoute: AuthenticatedWelcomeRoute,
   AuthenticatedManageLessonsRoute: AuthenticatedManageLessonsRoute,
   AuthenticatedManageQuizzesRoute: AuthenticatedManageQuizzesRoute,
   AuthenticatedQuizQuizIdRoute: AuthenticatedQuizQuizIdRoute,

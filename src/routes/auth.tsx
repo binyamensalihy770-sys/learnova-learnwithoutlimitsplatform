@@ -51,7 +51,7 @@ function AuthPage() {
       } else {
         const { error } = await supabase.auth.signInWithPassword({ email, password });
         if (error) throw error;
-        navigate({ to: "/dashboard" });
+        navigate({ to: "/welcome" });
       }
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Something went wrong.");
