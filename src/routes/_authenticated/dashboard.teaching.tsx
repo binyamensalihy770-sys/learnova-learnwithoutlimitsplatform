@@ -22,7 +22,7 @@ export const Route = createFileRoute("/_authenticated/dashboard/teaching")({
 
 function TeachingGate() {
   const { userId } = Route.useRouteContext();
-  return <StaffGate userId={userId} need="staff"><Teaching /></TeachingGate>;
+  return <StaffGate userId={userId} need="staff"><Teaching /></StaffGate>;
 }
 
 function Teaching() {
